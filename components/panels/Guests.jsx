@@ -17,6 +17,7 @@ export default function Guests() {
               <tr className="text-text-secondary text-[11px] uppercase tracking-wider border-b border-border">
                 <th className="text-left py-2 px-3 font-medium">Guest</th>
                 <th className="text-left py-2 px-3 font-medium">Tier</th>
+                <th className="text-left py-2 px-3 font-medium">Brought by</th>
                 <th className="text-right py-2 px-3 font-medium">Trip price</th>
                 <th className="text-right py-2 px-3 font-medium">Paid</th>
                 <th className="text-right py-2 px-3 font-medium">Owed</th>
@@ -38,6 +39,7 @@ export default function Guests() {
                         {g.tier === "full" ? "Full" : "Disc"}
                       </Badge>
                     </td>
+                    <td className="py-3 px-3 text-text-secondary text-xs">{g.broughtBy || "—"}</td>
                     <td className="py-3 px-3 text-right mono-tab">{fmt(g.tripPrice)}</td>
                     <td className="py-3 px-3 text-right mono-tab text-accent-green">{fmt(g.paid)}</td>
                     <td className="py-3 px-3 text-right mono-tab text-accent-amber">
