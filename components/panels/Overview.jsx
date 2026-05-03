@@ -116,10 +116,11 @@ export default function Overview() {
 
       <Card title="Heads up">
         <ul className="space-y-2 text-sm text-text-secondary">
-          <li>• AA Lodge invoice expected next week — couple ×2 rooms ($950–$1,150 pp).</li>
-          <li>• 8 guests still carrying balances — total outstanding {fmt(finance.outstanding)}.</li>
-          <li>• Transport allocated at $1,800 flat ÷ 12 bookings · LOV Movement $100 pp.</li>
-          <li>• Full tier hotels: Panafric $190/n · Merica $115/n · Disc tier: Panafric $150/n · Merica $98/n.</li>
+          <li>• <span className="text-accent-amber font-medium">AA Lodge — $5,000 mid-May payment</span> due to Peter (pre the pre-departure final).</li>
+          <li>• <span className="text-accent-amber font-medium">Sarova + Merica balances ({fmt(11802 + 11232)})</span> due June 15, 2026 after the down payments.</li>
+          <li>• {partialCount} guests still carrying balances — total outstanding {fmt(finance.outstanding)}.</li>
+          <li>• 13 ghost rooms still open across the block — push to fill before June 15.</li>
+          <li>• Trip dates locked: Aug 1 – Aug 10, 2026 · Nairobi → Nakuru / Solai → Maasai Mara → Home.</li>
         </ul>
       </Card>
     </div>

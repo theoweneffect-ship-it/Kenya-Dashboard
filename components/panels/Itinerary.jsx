@@ -29,6 +29,11 @@ export default function Itinerary() {
               </div>
             </div>
             <div className="text-base font-semibold mt-1">{d.title}</div>
+            {d.theme && (
+              <div className="text-[11px] uppercase tracking-widest text-accent-cyan mt-0.5">
+                {d.theme}
+              </div>
+            )}
             <div className="text-sm text-text-secondary mt-1">{d.summary}</div>
             <div className="flex gap-1.5 mt-2 flex-wrap">
               {d.tags.map((t) => (

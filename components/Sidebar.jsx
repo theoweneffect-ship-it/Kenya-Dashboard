@@ -1,11 +1,12 @@
 "use client";
 
-import { LayoutDashboard, Users, Hotel, Car, CalendarDays, DollarSign, FileCheck, Phone, Map, Network } from "lucide-react";
+import { LayoutDashboard, Users, Hotel, Car, CalendarDays, DollarSign, FileCheck, Phone, Map, Network, Clapperboard } from "lucide-react";
 
 const NAV = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "guests", label: "Guests", icon: Users },
   { id: "attribution", label: "Attribution", icon: Network },
+  { id: "production", label: "Production", icon: Clapperboard },
   { id: "lodging", label: "Lodging", icon: Hotel },
   { id: "transport", label: "Transport", icon: Car },
   { id: "itinerary", label: "Itinerary", icon: CalendarDays },

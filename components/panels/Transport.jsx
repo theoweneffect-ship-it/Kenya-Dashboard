@@ -13,6 +13,7 @@ export default function Transport() {
             <tr className="text-text-secondary text-[11px] uppercase tracking-wider border-b border-border">
               <th className="text-left py-2 px-3 font-medium">Day</th>
               <th className="text-left py-2 px-3 font-medium">Date</th>
+              <th className="text-left py-2 px-3 font-medium">Theme</th>
               <th className="text-left py-2 px-3 font-medium">Type</th>
               <th className="text-left py-2 px-3 font-medium">Route</th>
               <th className="text-left py-2 px-3 font-medium">Vehicle</th>
@@ -25,6 +26,11 @@ export default function Transport() {
               <tr key={t.id} className="border-b border-border/50 hover:bg-bg-hover">
                 <td className="py-3 px-3 mono-tab text-text-secondary">{t.day}</td>
                 <td className="py-3 px-3 mono-tab text-text-secondary">{t.date}</td>
+                <td className="py-3 px-3">
+                  {t.label && (
+                    <span className="text-[11px] uppercase tracking-widest text-accent-cyan">{t.label}</span>
+                  )}
+                </td>
                 <td className="py-3 px-3">{t.type}</td>
                 <td className="py-3 px-3">
                   <div className="flex items-center gap-2">
@@ -43,8 +49,11 @@ export default function Transport() {
           </tbody>
         </table>
       </div>
-      <div className="mt-4 text-xs text-text-secondary border-t border-border pt-3">
-        Transport cost: <span className="mono-tab text-text-primary">$1,800</span> flat ÷ 12 bookings = <span className="mono-tab text-text-primary">$150</span>/guest. AA Lodge transfers may add to this estimate.
+      <div className="mt-4 text-xs text-text-secondary border-t border-border pt-3 leading-relaxed">
+        Day 1 + Day 10 — small vans (4 pax) running multi-trip airport rotations.
+        Day 2–6 — chenille coach (28 pax) for the Nairobi/Nakuru block.
+        Day 7–9 — 4×4 Land Cruiser convoy with <span className="text-text-primary">Peter at Hidya Tour</span>.
+        AA Lodge invoice already includes Mara transport + park fees.
       </div>
     </Card>
   );

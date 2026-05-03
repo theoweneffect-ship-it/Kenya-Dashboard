@@ -53,6 +53,9 @@ export function Badge({ children, variant = "neutral" }) {
     red: "bg-accent-red/10 text-accent-red border-accent-red/30",
     green: "bg-accent-green/10 text-accent-green border-accent-green/30",
     cyan: "bg-accent-cyan/10 text-accent-cyan border-accent-cyan/30",
+    amber: "bg-accent-amber/10 text-accent-amber border-accent-amber/30",
+    violet: "bg-accent-violet/10 text-accent-violet border-accent-violet/30",
+    blue: "bg-accent-blue/10 text-accent-blue border-accent-blue/30",
   };
   return (
     <span

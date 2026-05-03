@@ -21,6 +21,7 @@ const typeColor = {
   basecamp: "#22D3EE",
   hotel: "#3B82F6",
   park: "#10B981",
+  community: "#EF4444",
 };
 
 export default function MapView() {
@@ -73,7 +74,11 @@ export default function MapView() {
                 </div>
               </div>
               <Badge
-                variant={c.type === "basecamp" ? "cyan" : c.type === "park" ? "green" : "full"}
+                variant={
+                  c.type === "basecamp" ? "cyan" :
+                  c.type === "park" ? "green" :
+                  c.type === "community" ? "red" : "full"
+                }
               >
                 {c.type}
               </Badge>
@@ -81,7 +86,7 @@ export default function MapView() {
           ))}
         </ul>
         <a
-          href="https://www.google.com/maps/dir/Nairobi/Lake+Nakuru/Maasai+Mara"
+          href="https://www.google.com/maps/dir/Nairobi/Nakuru/Solai/Maasai+Mara"
           target="_blank"
           rel="noreferrer"
           className="block mt-4 text-xs text-accent-cyan hover:underline"
