@@ -5,6 +5,7 @@ import Sidebar from "@/components/Sidebar";
 import Header from "@/components/Header";
 import Overview from "@/components/panels/Overview";
 import Guests from "@/components/panels/Guests";
+import Leads from "@/components/panels/Leads";
 import Attribution from "@/components/panels/Attribution";
 import Production from "@/components/panels/Production";
 import Lodging from "@/components/panels/Lodging";
@@ -18,6 +19,7 @@ import MapView from "@/components/panels/MapView";
 const TITLES = {
   overview: { title: "Mission control", subtitle: "Real-time logistics + finance for the Kenya 2026 expedition" },
   guests: { title: "Guests", subtitle: "Roster, pricing tiers, and payment tracking" },
+  leads: { title: "Leads", subtitle: "Pipeline — log every conversation, status, and next step" },
   attribution: { title: "Sales attribution", subtitle: "Per team-member breakdown — Owen, Kuya, Blk Geo" },
   production: { title: "Production team", subtitle: "Black Kids Travel (BKT) crew — costs, sharing, and totals" },
   lodging: { title: "Lodging", subtitle: "Hotels and lodges across the Kenya circuit" },
@@ -35,6 +37,7 @@ export default function Page() {
   const Panel = {
     overview: Overview,
     guests: Guests,
+    leads: Leads,
     attribution: Attribution,
     production: Production,
     lodging: Lodging,
