@@ -1,7 +1,7 @@
 "use client";
 
 import { Card, StatCard, Badge } from "@/components/Card";
-import { finance, trip, guests, computed, lodging } from "@/data/trip";
+import { finance, trip, guests, computed, lodging, ghostRooms, followUps, prospects } from "@/data/trip";
 import { DollarSign, Users, AlertTriangle, TrendingUp } from "lucide-react";
 import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";
 
@@ -21,10 +21,12 @@ export default function Overview() {
     owed: g.owed,
   }));
 
-  const fullCount = guests.filter((g) => g.tier === "full").length;
-  const discCount = guests.filter((g) => g.tier === "disc").length;
-  const paidCount = guests.filter((g) => g.status === "paid").length;
-  const partialCount = guests.filter((g) => g.status === "partial").length;
+  const coming = guests.filter((g) => g.status !== "no-show");
+  const fullCount = coming.filter((g) => g.tier === "full").length;
+  const discCount = coming.filter((g) => g.tier === "disc").length;
+  const paidCount = coming.filter((g) => g.status === "paid").length;
+  const partialCount = coming.filter((g) => g.status === "partial").length;
+  const noShowCount = guests.filter((g) => g.status === "no-show").length;
   const lodgingPending = lodging.filter((l) => !l.confirmed).length;
 
   return (
@@ -114,12 +116,15 @@ export default function Overview() {
         </Card>
       </div>
 
-      <Card title="Heads up">
+      <Card title="Heads up" subtitle="Live snapshot — pulls from roster, follow-ups, and ghost-room inventory.">
         <ul className="space-y-2 text-sm text-text-secondary">
+          <li>• <span className="text-accent-green font-medium">Babacar Ba paid in full.</span> Levi, La Tijera + Andromeda, and Jamie remain paid — {paidCount} fully paid.</li>
+          <li>• <span className="text-text-muted font-medium">{noShowCount} no-shows (Robert + Kevion)</span> — not coming, {fmt(finance.forfeitedRevenue)} deposit forfeited and kept as revenue.</li>
+          <li>• <span className="text-accent-amber font-medium">{followUps.length} active payment follow-ups</span> — Carli (Geo), Indigo (Akil), Royal (Owen), Jonnie (Owen). Total outstanding {fmt(finance.outstanding)}.</li>
+          <li>• <span className="text-accent-cyan font-medium">{prospects.length} prospects in motion</span> — Anita + Christian (mom + son, Akil) and Orlan ($4.5–5K, Akil).</li>
           <li>• <span className="text-accent-amber font-medium">AA Lodge — $5,000 mid-May payment</span> due to Peter (pre the pre-departure final).</li>
           <li>• <span className="text-accent-amber font-medium">Sarova + Merica balances ({fmt(11802 + 11232)})</span> due June 15, 2026 after the down payments.</li>
-          <li>• {partialCount} guests still carrying balances — total outstanding {fmt(finance.outstanding)}.</li>
-          <li>• 13 ghost rooms still open across the block — push to fill before June 15.</li>
+          <li>• <span className="text-accent-cyan font-medium">{ghostRooms.total} ghost rooms</span> still open across the block (includes {ghostRooms.freedByNoShow} freed by no-shows) — push to fill before June 15.</li>
           <li>• Trip dates locked: Aug 1 – Aug 10, 2026 · Nairobi → Nakuru / Solai → Maasai Mara → Home.</li>
         </ul>
       </Card>

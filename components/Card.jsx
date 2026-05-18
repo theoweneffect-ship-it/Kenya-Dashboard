@@ -1,11 +1,16 @@
-export function Card({ children, className = "", title, action }) {
+export function Card({ children, className = "", title, subtitle, action }) {
   return (
     <div className={"bg-bg-panel border border-border rounded-lg " + className}>
       {(title || action) && (
         <div className="flex items-center justify-between px-5 py-3 border-b border-border">
           {title && (
-            <div className="text-[11px] uppercase tracking-widest text-text-secondary font-medium">
-              {title}
+            <div>
+              <div className="text-[11px] uppercase tracking-widest text-text-secondary font-medium">
+                {title}
+              </div>
+              {subtitle && (
+                <div className="text-[11px] text-text-muted mt-0.5">{subtitle}</div>
+              )}
             </div>
           )}
           {action && <div>{action}</div>}
@@ -46,6 +51,7 @@ export function Badge({ children, variant = "neutral" }) {
     paid: "bg-accent-green/10 text-accent-green border-accent-green/30",
     partial: "bg-accent-amber/10 text-accent-amber border-accent-amber/30",
     pending: "bg-accent-amber/10 text-accent-amber border-accent-amber/30",
+    "no-show": "bg-text-muted/10 text-text-muted border-text-muted/30 line-through-decoration",
     confirmed: "bg-accent-green/10 text-accent-green border-accent-green/30",
     tentative: "bg-accent-amber/10 text-accent-amber border-accent-amber/30",
     full: "bg-accent-blue/10 text-accent-blue border-accent-blue/30",

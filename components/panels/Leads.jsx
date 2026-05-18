@@ -2,8 +2,10 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { Card, StatCard, Badge } from "@/components/Card";
-import { teamMembers } from "@/data/trip";
-import { UserPlus, Trash2, Download, Upload, Search, Edit3, Save, X, Phone, Mail, AlertCircle } from "lucide-react";
+import { teamMembers, followUps, prospects, computed } from "@/data/trip";
+import { UserPlus, Trash2, Download, Upload, Search, Edit3, Save, X, Phone, Mail, AlertCircle, AlertTriangle, Sparkles, DollarSign } from "lucide-react";
+
+const usd = (n) => "$" + Math.round(n).toLocaleString();
 
 const LS_KEY = "kenya_leads_v1";
 
@@ -174,6 +176,95 @@ export default function Leads() {
             <span className="text-text-primary font-medium">Storage:</span> leads are saved in this browser only.
             For shared team access, hit <span className="text-accent-cyan">Export</span> after each session and re-import on the other device — or wire this to Airtable / Supabase / Google Sheets when you're ready and the whole team will sync live.
           </div>
+        </div>
+      </Card>
+
+      {/* SYSTEM: Outstanding payment follow-ups (from trip.js, always live) */}
+      <Card
+        title="Outstanding payment follow-ups"
+        subtitle="Pulled live from the guest roster — chase these before June 15 vendor balances."
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {computed.resolvedFollowUps().map((f) => {
+            const pct = f.tripPrice ? Math.round((f.paid / f.tripPrice) * 100) : 0;
+            return (
+              <div
+                key={f.guest}
+                className="rounded-lg border border-accent-amber/30 bg-accent-amber/5 p-3"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <AlertTriangle size={13} className="text-accent-amber" />
+                      <div className="font-medium text-sm">{f.guest}</div>
+                      <Badge variant="amber">{f.needs}</Badge>
+                    </div>
+                    <div className="mt-1 text-[11px] text-text-secondary">
+                      Owner · <span className="text-text-primary">{f.owner}</span>
+                      <span className="text-text-muted"> · </span>
+                      Tier · <span className="capitalize text-text-primary">{f.tier}</span>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="mono-tab text-sm text-accent-red">{usd(f.owed)}</div>
+                    <div className="text-[10px] text-text-muted">owed</div>
+                  </div>
+                </div>
+                <div className="mt-2 h-1.5 rounded-full bg-bg overflow-hidden">
+                  <div
+                    className="h-full bg-accent-amber/70"
+                    style={{ width: pct + "%" }}
+                  />
+                </div>
+                <div className="mt-1 flex items-center justify-between text-[10px] text-text-muted mono-tab">
+                  <span>{usd(f.paid)} paid</span>
+                  <span>{usd(f.tripPrice)} total · {pct}%</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </Card>
+
+      {/* SYSTEM: Active prospects in conversation */}
+      <Card
+        title="Active prospects in conversation"
+        subtitle="Not yet booked — owners following up."
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {prospects.map((p) => (
+            <div
+              key={p.name}
+              className="rounded-lg border border-accent-cyan/30 bg-accent-cyan/5 p-3"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <Sparkles size={13} className="text-accent-cyan" />
+                    <div className="font-medium text-sm">{p.name}</div>
+                    <Badge variant="cyan">{p.status}</Badge>
+                  </div>
+                  <div className="mt-1 text-[11px] text-text-secondary">
+                    {p.relationship && <>Relationship · <span className="text-text-primary">{p.relationship}</span><span className="text-text-muted"> · </span></>}
+                    Owner · <span className="text-text-primary">{p.owner}</span>
+                    <span className="text-text-muted"> · </span>
+                    Tier · <span className="capitalize text-text-primary">{p.tier}</span>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <div className="mono-tab text-sm text-accent-cyan">
+                    {p.estPrice
+                      ? usd(p.estPrice)
+                      : `${usd(p.estPriceLow)}–${usd(p.estPriceHigh)}`}
+                  </div>
+                  <div className="text-[10px] text-text-muted">est. price</div>
+                </div>
+              </div>
+              {p.note && (
+                <div className="mt-2 text-[11px] text-text-secondary leading-relaxed">{p.note}</div>
+              )}
+            </div>
+          ))}
         </div>
       </Card>
 
