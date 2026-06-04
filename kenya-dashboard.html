@@ -1,0 +1,2731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kenya 2026 — Journey Through Africa</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg: #0A0E14;
+  --bg-panel: #10151D;
+  --bg-elevated: #161C26;
+  --bg-hover: #1C2331;
+  --border: #1F2937;
+  --border-strong: #2D3748;
+  --text: #E5E9F0;
+  --text-secondary: #8B95A7;
+  --text-muted: #5A6478;
+  --cyan: #22D3EE;
+  --green: #10B981;
+  --amber: #F59E0B;
+  --red: #EF4444;
+  --violet: #8B5CF6;
+  --blue: #3B82F6;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 14px; line-height: 1.5; display: flex; height: 100vh; overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 6px; }
+
+/* Sidebar */
+#sidebar { width: 220px; flex-shrink: 0; background: var(--bg-panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; }
+.sidebar-brand { padding: 18px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+.brand-dot { width: 28px; height: 28px; border-radius: 8px; background: rgba(34,211,238,.12); border: 1px solid rgba(34,211,238,.35); display: flex; align-items: center; justify-content: center; }
+.brand-dot-inner { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 1px rgba(34,211,238,.3), 0 0 16px -4px rgba(34,211,238,.7); }
+.brand-label { font-size: 10px; text-transform: uppercase; letter-spacing: .15em; color: var(--text-secondary); }
+.brand-name { font-size: 13px; font-weight: 600; }
+nav { flex: 1; padding: 8px; display: flex; flex-direction: column; gap: 2px; }
+.nav-btn { width: 100%; background: none; border: 1px solid transparent; color: var(--text-secondary); padding: 8px 10px; border-radius: 6px; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 13px; transition: all .15s; }
+.nav-btn:hover { background: var(--bg-hover); color: var(--text); }
+.nav-btn.active { background: rgba(34,211,238,.08); color: var(--cyan); border-color: rgba(34,211,238,.25); }
+.nav-icon { font-size: 15px; opacity: .8; width: 18px; text-align: center; }
+.sidebar-foot { padding: 10px 14px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+.online-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+
+/* Main */
+#main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+header { background: rgba(16,21,29,.8); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.header-eyebrow { font-size: 10px; text-transform: uppercase; letter-spacing: .2em; color: var(--text-secondary); }
+.header-title { font-size: 20px; font-weight: 600; margin-top: 2px; }
+.header-sub { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.header-stats { display: flex; gap: 28px; }
+.hstat { text-align: right; }
+.hstat-label { font-size: 10px; text-transform: uppercase; letter-spacing: .15em; color: var(--text-muted); }
+.hstat-value { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 1px; }
+.hstat-value.cyan { color: var(--cyan); }
+.hstat-value.violet { color: var(--violet); }
+.hstat-value.green { color: var(--green); }
+.hstat-value.amber { color: var(--amber); }
+.hstat-value.small { font-size: 11px; }
+
+#content { flex: 1; overflow-y: auto; padding: 28px 32px; }
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* Cards */
+.card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; }
+.card-head { padding: 12px 18px; border-bottom: 1px solid var(--border); font-size: 10px; text-transform: uppercase; letter-spacing: .18em; color: var(--text-secondary); font-weight: 500; display: flex; align-items: center; justify-content: space-between; }
+.card-body { padding: 18px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; }
+.space-y-4 > * + * { margin-top: 16px; }
+.space-y-3 > * + * { margin-top: 12px; }
+
+/* Stat cards */
+.stat-card { border-radius: 10px; border: 1px solid; padding: 16px; }
+.stat-card.cyan { border-color: rgba(34,211,238,.25); background: rgba(34,211,238,.04); }
+.stat-card.green { border-color: rgba(16,185,129,.25); background: rgba(16,185,129,.04); }
+.stat-card.amber { border-color: rgba(245,158,11,.25); background: rgba(245,158,11,.04); }
+.stat-card.red { border-color: rgba(239,68,68,.25); background: rgba(239,68,68,.04); }
+.stat-card.violet { border-color: rgba(139,92,246,.25); background: rgba(139,92,246,.04); }
+/* Content budget toggle */
+.toggle-wrap { display:flex; align-items:center; gap:10px; }
+.toggle-lbl { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; transition:color .25s; }
+.tog { position:relative; display:inline-block; width:42px; height:23px; flex-shrink:0; }
+.tog input { opacity:0; width:0; height:0; }
+.tog-track { position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background:#374151; border-radius:23px; transition:.25s; }
+.tog-track:before { content:""; position:absolute; height:17px; width:17px; left:3px; bottom:3px; background:#fff; border-radius:50%; transition:.25s; }
+.tog input:checked + .tog-track { background:var(--green); }
+.tog input:checked + .tog-track:before { transform:translateX(19px); }
+.stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: .15em; color: var(--text-secondary); }
+.stat-value { font-size: 22px; font-weight: 600; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.stat-value.cyan { color: var(--cyan); }
+.stat-value.green { color: var(--green); }
+.stat-value.amber { color: var(--amber); }
+.stat-value.red { color: var(--red); }
+.stat-value.violet { color: var(--violet); }
+.stat-sub { font-size: 11px; color: var(--text-secondary); margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+/* Badges */
+.badge { display: inline-block; font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 999px; border: 1px solid; }
+.badge.paid, .badge.valid, .badge.yes, .badge.approved, .badge.confirmed { background: rgba(16,185,129,.1); color: var(--green); border-color: rgba(16,185,129,.3); }
+.badge.partial, .badge.pending, .badge.renewing, .badge.scheduled, .badge.tentative { background: rgba(245,158,11,.1); color: var(--amber); border-color: rgba(245,158,11,.3); }
+.badge.no, .badge.not-started, .badge.red { background: rgba(239,68,68,.1); color: var(--red); border-color: rgba(239,68,68,.3); }
+.badge.full { background: rgba(59,130,246,.1); color: var(--blue); border-color: rgba(59,130,246,.3); }
+.badge.disc { background: rgba(139,92,246,.1); color: var(--violet); border-color: rgba(139,92,246,.3); }
+.badge.cyan { background: rgba(34,211,238,.1); color: var(--cyan); border-color: rgba(34,211,238,.3); }
+.badge.neutral { background: var(--bg-elevated); color: var(--text-secondary); border-color: var(--border); }
+
+/* Table */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; padding: 8px 12px; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: var(--text-secondary); font-weight: 500; border-bottom: 1px solid var(--border); }
+td { padding: 11px 12px; border-bottom: 1px solid rgba(31,41,55,.5); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--bg-hover); }
+.mono { font-variant-numeric: tabular-nums; }
+
+/* Progress bar */
+.progress-wrap { display: flex; align-items: center; gap: 8px; }
+.progress-bar { flex: 1; height: 5px; background: var(--bg-elevated); border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 999px; }
+.progress-fill.green { background: var(--green); }
+.progress-fill.amber { background: var(--amber); }
+.progress-pct { font-size: 10px; color: var(--text-secondary); font-variant-numeric: tabular-nums; width: 32px; text-align: right; }
+
+/* Alert items */
+.alert-item { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid rgba(31,41,55,.5); }
+.alert-item:last-child { border-bottom: none; }
+.alert-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+.alert-dot.critical { background: var(--red); box-shadow: 0 0 6px rgba(239,68,68,.5); }
+.alert-dot.warning { background: var(--amber); }
+.alert-dot.info { background: var(--cyan); }
+.alert-cat { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; }
+.alert-cat.critical { color: var(--red); }
+.alert-cat.warning { color: var(--amber); }
+.alert-cat.info { color: var(--cyan); }
+.alert-title { font-weight: 500; font-size: 13px; margin-top: 2px; }
+.alert-desc { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
+
+/* Itinerary timeline */
+.timeline { position: relative; padding-left: 20px; }
+.timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: var(--border); }
+.tl-item { position: relative; padding-bottom: 24px; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-dot { position: absolute; left: -24px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); border: 2px solid var(--bg); }
+.tl-day { font-size: 10px; text-transform: uppercase; letter-spacing: .15em; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.tl-title { font-size: 15px; font-weight: 600; margin-top: 4px; }
+.tl-summary { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+.tl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+/* Lodging cards */
+.lodging-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.lodge-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+.lodge-city { font-size: 10px; text-transform: uppercase; letter-spacing: .15em; color: var(--text-secondary); }
+.lodge-name { font-size: 16px; font-weight: 600; margin-top: 4px; }
+.lodge-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.lodge-stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: var(--text-secondary); }
+.lodge-stat-value { font-size: 14px; font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.lodge-stat-value.blue { color: var(--blue); }
+.lodge-stat-value.violet { color: var(--violet); }
+.lodge-stat-value.amber { color: var(--amber); }
+.lodge-notes { font-size: 11px; color: var(--text-secondary); margin-top: 14px; line-height: 1.5; }
+.lodge-link { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--cyan); margin-top: 12px; }
+.lodge-link:hover { opacity: .75; }
+
+/* Contacts grid */
+.contacts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.contact-card { border: 1px solid var(--border); border-radius: 8px; padding: 16px; transition: background .15s; }
+.contact-card:hover { background: var(--bg-hover); }
+.contact-role { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: var(--text-secondary); }
+.contact-name { font-weight: 600; margin-top: 4px; }
+.contact-detail { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+.contact-detail:hover { color: var(--cyan); }
+
+/* Map SVG */
+.map-wrap { background: rgba(34,211,238,.02); border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
+.map-wrap svg { width: 100%; height: auto; display: block; }
+
+/* Location list */
+.loc-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(31,41,55,.5); }
+.loc-row:last-child { border-bottom: none; }
+.loc-name { font-weight: 500; }
+.loc-coord { font-size: 10px; color: var(--text-secondary); margin-top: 2px; font-variant-numeric: tabular-nums; }
+.map-link { display: block; font-size: 11px; color: var(--cyan); margin-top: 14px; }
+
+/* Payment chase list */
+.chase-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(31,41,55,.5); }
+.chase-row:last-child { border-bottom: none; }
+.chase-name { font-weight: 500; font-size: 13px; }
+.chase-owed { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--amber); }
+
+/* Chart containers */
+.chart-wrap { position: relative; }
+
+/* Grid background (decorative) */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(34,211,238,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34,211,238,.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-dot"><div class="brand-dot-inner"></div></div>
+    <div>
+      <div class="brand-label">JTA</div>
+      <div class="brand-name">Kenya 2026</div>
+    </div>
+  </div>
+  <nav id="nav">
+    <button class="nav-btn active" data-panel="overview"><span class="nav-icon">◉</span> Overview</button>
+    <button class="nav-btn" data-panel="alerts"><span class="nav-icon">⚠</span> Alerts</button>
+    <button class="nav-btn" data-panel="guests"><span class="nav-icon">◈</span> Guests</button>
+    <button class="nav-btn" data-panel="budget"><span class="nav-icon">$</span> Budget</button>
+    <button class="nav-btn" data-panel="documents"><span class="nav-icon">✓</span> Documents</button>
+    <button class="nav-btn" data-panel="itinerary"><span class="nav-icon">☰</span> Itinerary</button>
+    <button class="nav-btn" data-panel="lodging"><span class="nav-icon">⌂</span> Lodging</button>
+    <button class="nav-btn" data-panel="transport"><span class="nav-icon">→</span> Transport</button>
+    <button class="nav-btn" data-panel="contacts"><span class="nav-icon">☎</span> Contacts</button>
+    <button class="nav-btn" data-panel="map"><span class="nav-icon">◎</span> Map</button>
+    <button class="nav-btn" data-panel="profit"><span class="nav-icon">$</span> Profit</button>
+    <button class="nav-btn" data-panel="flights"><span class="nav-icon">✈</span> Flights</button>
+    <button class="nav-btn" data-panel="attribution"><span class="nav-icon">◈</span> Attribution</button>
+    <button class="nav-btn" data-panel="predeparture"><span class="nav-icon">✓</span> Pre-Departure</button>
+    <button class="nav-btn" data-panel="advisories"><span class="nav-icon">⚑</span> Advisories</button>
+    <button class="nav-btn" data-panel="inclusions"><span class="nav-icon">★</span> Inclusions</button>
+    <button class="nav-btn" data-panel="production"><span class="nav-icon">◈</span> Production</button>
+    <button class="nav-btn" data-panel="surveys"><span class="nav-icon">◑</span> Surveys</button>
+  </nav>
+  <div class="sidebar-foot">
+    <div class="online-dot"></div>
+    <div>system online &nbsp;·&nbsp; v1.0</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div id="main">
+  <header>
+    <div>
+      <div class="header-eyebrow">Journey Through Africa</div>
+      <div class="header-title" id="h-title">Mission control</div>
+      <div class="header-sub" id="h-sub">Real-time logistics + finance for Kenya 2026</div>
+    </div>
+    <div class="header-stats">
+      <div class="hstat">
+        <div class="hstat-label">T-minus</div>
+        <div class="hstat-value cyan" id="h-tminus">—</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-label">Guests</div>
+        <div class="hstat-value violet">11/20 goal</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-label">Status</div>
+        <div class="hstat-value green small">Confirmed · pre-departure</div>
+      </div>
+    </div>
+  </header>
+  <div id="content">
+
+    <!-- OVERVIEW -->
+    <div class="panel active" id="panel-overview">
+      <div class="space-y-4">
+        <div class="grid-4">
+          <div class="stat-card green">
+            <div class="stat-label">Collected to date</div>
+            <div class="stat-value green">$28,250</div>
+            <div class="stat-sub">67% of guest revenue · +$500 held deposit</div>
+          </div>
+          <div class="stat-card amber">
+            <div class="stat-label">Still owed</div>
+            <div class="stat-value amber">$13,950</div>
+            <div class="stat-sub">4 guests with balances</div>
+          </div>
+          <div class="stat-card cyan">
+            <div class="stat-label">Total revenue</div>
+            <div class="stat-value cyan">$42,200</div>
+            <div class="stat-sub">10 confirmed guests · couple counts as 2</div>
+          </div>
+          <div class="stat-card violet">
+            <div class="stat-label">Guest goal</div>
+            <div class="stat-value violet" style="font-size:17px;">11 / 20</div>
+            <div class="stat-sub">50% to goal · 10 spots remaining</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">Payment split</div>
+            <div class="card-body">
+              <div class="chart-wrap" style="height:200px;"><canvas id="chart-pie"></canvas></div>
+              <div style="display:flex;justify-content:space-around;margin-top:12px;font-size:12px;">
+                <div style="display:flex;align-items:center;gap:6px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--green);"></div><span style="color:var(--text-secondary)">Collected</span><span class="mono" style="font-weight:600;">$28,050</span></div>
+                <div style="display:flex;align-items:center;gap:6px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--amber);"></div><span style="color:var(--text-secondary)">Outstanding</span><span class="mono" style="font-weight:600;">$14,550</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">Guest balance breakdown</div>
+            <div class="card-body">
+              <div class="chart-wrap" style="height:220px;"><canvas id="chart-bar"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-head">Tier mix</div>
+            <div class="card-body space-y-3">
+              <div style="display:flex;align-items:center;justify-content:space-between;"><span style="color:var(--text-secondary)">Full price</span><span class="badge full">7 guests</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;"><span style="color:var(--text-secondary)">Discounted</span><span class="badge disc">4 guests</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">Payment status</div>
+            <div class="card-body space-y-3">
+              <div style="display:flex;align-items:center;justify-content:space-between;"><span style="color:var(--text-secondary)">Paid in full</span><span class="badge paid">5 guests</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;"><span style="color:var(--text-secondary)">Partial</span><span class="badge partial">5 guests</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">Open items</div>
+            <div class="card-body space-y-3">
+              <div style="display:flex;align-items:center;justify-content:space-between;"><span style="color:var(--text-secondary)">All lodging confirmed</span><span class="badge paid">3 properties</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;"><span style="color:var(--text-secondary)">AA Lodge payment</span><span class="badge no">PAST DUE</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;"><span style="color:var(--text-secondary)">Tickets not booked</span><span class="badge partial">2</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">Payment chase — who to follow up with now</div>
+          <div class="card-body">
+            <div id="chase-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head" style="color:var(--violet);">Pipeline — pending confirmation</div>
+          <div class="card-body" id="pipeline-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALERTS -->
+    <div class="panel" id="panel-alerts">
+      <div class="space-y-4">
+        <div class="card">
+          <div class="card-head" style="color:var(--red);">🔴 Critical — act immediately</div>
+          <div class="card-body" id="alerts-critical"></div>
+        </div>
+        <div class="card">
+          <div class="card-head" style="color:var(--amber);">🟡 Warning — needs attention</div>
+          <div class="card-body" id="alerts-warning"></div>
+        </div>
+        <div class="card">
+          <div class="card-head" style="color:var(--cyan);">🔵 Info — on watch</div>
+          <div class="card-body" id="alerts-info"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GUESTS -->
+    <div class="panel" id="panel-guests">
+      <div class="space-y-4">
+        <div class="card">
+          <div class="card-head">Guest roster · 11 confirmed <span style="color:var(--text-muted);">· 10 bookings · La Tijera + Andromeda = 2 guests · goal: 20</span></div>
+          <div class="card-body" style="padding:0;overflow-x:auto;">
+            <table id="guests-table">
+              <thead>
+                <tr>
+                  <th>Guest</th>
+                  <th>Tier</th>
+                  <th style="text-align:right">Trip price</th>
+                  <th style="text-align:right">Paid</th>
+                  <th style="text-align:right">Owed</th>
+                  <th>Status</th>
+                  <th>Doc readiness</th>
+                  <th>Progress</th>
+                </tr>
+              </thead>
+              <tbody id="guests-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUDGET -->
+    <div class="panel" id="panel-budget">
+      <div class="space-y-4">
+        <div class="grid-4">
+          <div class="stat-card cyan">
+            <div class="stat-label">Revenue (all 10 pay)</div>
+            <div class="stat-value cyan">$42,700</div>
+            <div class="stat-sub">$42,200 guests + $500 Rob deposit held</div>
+          </div>
+          <div class="stat-card red">
+            <div class="stat-label">Total cost est. (confirmed rooms)</div>
+            <div class="stat-value red">$42,489</div>
+            <div class="stat-sub">Confirmed lodging + transport + exp + prod flights</div>
+          </div>
+          <div class="stat-card amber">
+            <div class="stat-label">Lodging balance owed (confirmed)</div>
+            <div class="stat-value amber">$12,125</div>
+            <div class="stat-sub">Panafric $5,142 · Merica $1,983 · AA Lodge $5,000 · revised invoices needed</div>
+          </div>
+          <div class="stat-card red">
+            <div class="stat-label">P&L · current 10 guests (confirmed rooms)</div>
+            <div class="stat-value green" style="font-size:17px;">+$211</div>
+            <div class="stat-sub">Trip is profitable · Makari pushed it over · keep recruiting</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">Full cost breakdown</div>
+          <div class="card-body" id="budget-cost-breakdown" style="padding:0;overflow-x:auto;"></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">Experience costs (per guest)</div>
+            <div class="card-body" style="padding:0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th style="text-align:right">Per guest</th>
+                    <th style="text-align:right">Day</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="exp-table"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">Pending bookings</div>
+            <div class="card-body">
+              <div style="padding:10px;background:var(--bg-elevated);border-radius:6px;margin-bottom:10px;">
+                <div style="font-weight:600;">Sheldrick Wildlife Trust</div>
+                <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">Day 2 · $100/guest · book in advance</div>
+                <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Confirm group rate — may be $75</div>
+              </div>
+              <div style="padding:10px;background:var(--bg-elevated);border-radius:6px;">
+                <div style="font-weight:600;">Giraffe Centre</div>
+                <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">Day 2 · $50/guest · book in advance</div>
+                <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Day 2 total per guest: $150</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head" style="color:var(--cyan);">Per guest — what's included + BKTO cost to deliver</div>
+          <div class="card-body" id="budget-per-guest"></div>
+        </div>
+
+        <!-- PRODUCTION CONTENT BUDGET -->
+        <div class="card" id="content-budget-card" style="transition:border-color .25s;">
+          <div class="card-head">
+            Production content budget — Owen · Akil · Marocs · Geo
+            <div class="toggle-wrap">
+              <span class="toggle-lbl" id="cb-lbl" style="color:var(--amber);">Outstanding</span>
+              <label class="tog">
+                <input type="checkbox" id="cb-toggle" onchange="toggleContentBudget(this)">
+                <span class="tog-track"></span>
+              </label>
+            </div>
+          </div>
+          <div class="card-body" style="padding:0;overflow-x:auto;">
+            <table>
+              <thead>
+                <tr><th>#</th><th>Name</th><th>Role</th><th style="text-align:right;">Budget share</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td style="font-weight:500;">Owen Daniels III</td><td style="color:var(--text-secondary);">Trip Lead / Director</td><td class="mono" style="text-align:right;font-weight:600;">$625</td><td><span class="badge no cb-badge">Pending</span></td></tr>
+                <tr><td>2</td><td style="font-weight:500;">Akil</td><td style="color:var(--text-secondary);">Content</td><td class="mono" style="text-align:right;font-weight:600;">$625</td><td><span class="badge no cb-badge">Pending</span></td></tr>
+                <tr><td>3</td><td style="font-weight:500;">Marocs</td><td style="color:var(--text-secondary);">Production</td><td class="mono" style="text-align:right;font-weight:600;">$625</td><td><span class="badge no cb-badge">Pending</span></td></tr>
+                <tr><td>4</td><td style="font-weight:500;">Geo (Brandon Joseph)</td><td style="color:var(--text-secondary);">Content / Social · Black Geo</td><td class="mono" style="text-align:right;font-weight:600;">$625</td><td><span class="badge no cb-badge">Pending</span></td></tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3" style="font-weight:700;padding:10px 12px;border-top:2px solid var(--border);">Total</td>
+                  <td class="mono" style="text-align:right;font-weight:700;font-size:15px;padding:10px 12px;border-top:2px solid var(--border);">$2,500</td>
+                  <td style="border-top:2px solid var(--border);"></td>
+                </tr>
+              </tfoot>
+            </table>
+            <div style="margin:0 18px 14px;padding:10px 12px;background:var(--bg-elevated);border-radius:6px;display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;color:var(--text-secondary);">$625 per person · 4 crew members</span>
+              <span id="cb-amount" style="font-size:13px;font-weight:700;color:var(--amber);">$2,500 outstanding</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DOCUMENTS -->
+    <div class="panel" id="panel-documents">
+      <div class="space-y-4">
+        <div class="card">
+          <div class="card-head">Document compliance · <span id="doc-issues-count"></span> guests with open items</div>
+          <div class="card-body" style="padding:0;overflow-x:auto;">
+            <table id="docs-table">
+              <thead>
+                <tr>
+                  <th>Guest</th>
+                  <th>Passport</th>
+                  <th>Visa / eTA</th>
+                  <th>Yellow fever</th>
+                  <th>Insurance</th>
+                  <th>Ready?</th>
+                </tr>
+              </thead>
+              <tbody id="docs-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">Kenya entry requirements reminder</div>
+          <div class="card-body" style="font-size:13px;color:var(--text-secondary);line-height:1.8;">
+            <div>• <strong style="color:var(--text)">eTA required</strong> for US citizens — apply at <span style="color:var(--cyan)">etakenya.go.ke</span> · processing 3–5 business days</div>
+            <div>• <strong style="color:var(--text)">Yellow fever vaccine</strong> required if arriving from endemic country</div>
+            <div>• <strong style="color:var(--text)">Passport validity</strong> must extend 6+ months beyond departure (past Jan 15, 2027)</div>
+            <div>• <strong style="color:var(--text)">Travel insurance</strong> strongly recommended — medical evacuation from Mara is expensive</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ITINERARY -->
+    <div class="panel" id="panel-itinerary">
+      <div class="card">
+        <div class="card-head">Day-by-day · 9 days · August 1–9, 2026 · in partnership with LUV Movement + Ascend Education Ecosystem</div>
+        <div class="card-body">
+          <div class="timeline" id="itinerary-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LODGING -->
+    <div class="panel" id="panel-lodging">
+      <div class="space-y-4" id="lodging-grid"></div>
+      <div class="space-y-4" style="margin-top:16px;" id="room-assignments"></div>
+    </div>
+
+    <!-- FLIGHTS -->
+    <div class="panel" id="panel-flights">
+      <div class="space-y-4">
+        <div class="card">
+          <div class="card-head">Flight tracker · <span id="flights-booked-count"></span></div>
+          <div class="card-body" style="padding:0;overflow-x:auto;">
+            <table id="flights-table">
+              <thead><tr>
+                <th>Guest</th><th>Origin city</th><th>Airline</th><th>Flight #</th><th>Departs</th><th>Arrives JKIA</th><th>Status</th>
+              </tr></thead>
+              <tbody id="flights-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">Pickup coordination — target window</div>
+          <div class="card-body" style="font-size:13px;color:var(--text-secondary);line-height:1.9;">
+            <div>• <strong style="color:var(--text)">Target arrival:</strong> Aug 1, 2026 · land by 2:00 PM EAT (UTC+3)</div>
+            <div>• <strong style="color:var(--text)">Airport:</strong> Jomo Kenyatta International Airport (JKIA) · Nairobi</div>
+            <div>• <strong style="color:var(--text)">Common routes:</strong> LAX/JFK → Amsterdam/London/Doha/Dubai → NBO · ~20–24 hrs total</div>
+            <div>• <strong style="color:var(--text)">Action:</strong> Collect all flight itineraries before July 15 to coordinate Samuel K. pickups</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADVISORIES -->
+    <div class="panel" id="panel-advisories">
+      <div class="space-y-4" id="advisories-grid"></div>
+    </div>
+
+    <!-- ATTRIBUTION -->
+    <div class="panel" id="panel-attribution">
+      <div class="space-y-4">
+        <div class="grid-3" id="attribution-grid"></div>
+      </div>
+    </div>
+
+    <!-- PRE-DEPARTURE -->
+    <div class="panel" id="panel-predeparture">
+      <div class="space-y-4">
+        <div class="card">
+          <div class="card-head" style="color:var(--cyan);">Production crew</div>
+          <div class="card-body" id="production-crew-grid"></div>
+        </div>
+        <div class="grid-2" id="predeparture-grid"></div>
+      </div>
+    </div>
+
+    <!-- TRANSPORT -->
+    <div class="panel" id="panel-transport">
+      <div class="card">
+        <div class="card-head">Ground transport · 9 legs</div>
+        <div class="card-body" style="padding:0;overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Route</th>
+                <th>Vehicle</th>
+                <th>Driver</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="transport-body"></tbody>
+          </table>
+        </div>
+        <div style="padding:14px 18px;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;">
+          <div style="font-size:12px;">
+            <div style="color:var(--text-secondary);">Day 1 · Airport pickup</div>
+            <div style="font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px;">$200 <span style="color:var(--text-muted);font-weight:400;">flat rate</span></div>
+            <span class="badge partial" style="margin-top:4px;">Budgeted</span>
+          </div>
+          <div style="font-size:12px;">
+            <div style="color:var(--text-secondary);">Days 2–6 · Ground transport</div>
+            <div style="font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px;">KSH 175,000 <span style="color:var(--text-muted);font-weight:400;">≈ $1,346 USD</span></div>
+            <span class="badge paid" style="margin-top:4px;">50% deposit paid · KSH 87,500</span>
+          </div>
+          <div style="font-size:12px;">
+            <div style="color:var(--text-secondary);">Days 2–6 · Gas budget</div>
+            <div style="font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px;">$500 <span style="color:var(--text-muted);font-weight:400;">est. fuel</span></div>
+            <span class="badge partial" style="margin-top:4px;">Budgeted</span>
+          </div>
+          <div style="font-size:12px;">
+            <div style="color:var(--text-secondary);">KSH balance owed</div>
+            <div style="font-weight:600;color:var(--amber);font-variant-numeric:tabular-nums;margin-top:2px;">KSH 87,500 <span style="color:var(--text-muted);font-weight:400;">≈ $673 USD</span></div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Rate: 1 USD ≈ 130 KES</div>
+          </div>
+          <div style="font-size:12px;">
+            <div style="color:var(--text-secondary);">Total transport cost</div>
+            <div style="font-weight:600;color:var(--cyan);font-variant-numeric:tabular-nums;margin-top:2px;">~$2,046 USD</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Day 1 ($200) + Days 2–6 ($1,346) + Gas ($500)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACTS -->
+    <div class="panel" id="panel-contacts">
+      <div class="card">
+        <div class="card-head">On-the-ground contacts</div>
+        <div class="card-body">
+          <div class="contacts-grid" id="contacts-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="panel" id="panel-map">
+      <div class="grid-2" style="align-items:start;">
+        <div class="card">
+          <div class="card-head">Kenya — route overview</div>
+          <div class="card-body">
+            <div class="map-wrap grid-bg">
+              <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+                <!-- Kenya outline (approximate) -->
+                <path d="M 220 60 L 540 80 L 560 200 L 540 380 L 470 480 L 380 540 L 280 540 L 220 460 L 180 360 L 140 240 L 160 140 Z" fill="rgba(34,211,238,0.04)" stroke="rgba(34,211,238,0.35)" stroke-width="1.5"/>
+                <!-- Nairobi (-1.29, 36.82) → Nakuru (-0.30, 36.08) → Mara (-1.41, 35.01) -->
+                <!-- project: x = (lng-33)/(42-33)*600, y = 600 - (lat-(-5))/(5-(-5))*600 -->
+                <!-- Nairobi: x=(36.82-33)/9*600=254, y=600-((-1.29+5)/10)*600=378 -->
+                <!-- Nakuru: x=(36.08-33)/9*600=205, y=600-((-0.30+5)/10)*600=330 -->
+                <!-- Mara: x=(35.01-33)/9*600=134, y=600-((-1.41+5)/10)*600=385 -->
+                <polyline points="254,378 205,330 134,385" fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.9"/>
+                <!-- Nairobi -->
+                <circle cx="254" cy="378" r="16" fill="#22D3EE" opacity="0.12"/>
+                <circle cx="254" cy="378" r="7" fill="#22D3EE" stroke="#0A0E14" stroke-width="2"/>
+                <text x="270" y="382" fill="#E5E9F0" font-size="14" font-family="ui-sans-serif,system-ui">Nairobi</text>
+                <!-- Nakuru -->
+                <circle cx="205" cy="330" r="14" fill="#3B82F6" opacity="0.12"/>
+                <circle cx="205" cy="330" r="6" fill="#3B82F6" stroke="#0A0E14" stroke-width="2"/>
+                <text x="218" y="334" fill="#E5E9F0" font-size="14" font-family="ui-sans-serif,system-ui">Nakuru</text>
+                <!-- Maasai Mara -->
+                <circle cx="134" cy="385" r="14" fill="#10B981" opacity="0.12"/>
+                <circle cx="134" cy="385" r="6" fill="#10B981" stroke="#0A0E14" stroke-width="2"/>
+                <text x="148" y="389" fill="#E5E9F0" font-size="14" font-family="ui-sans-serif,system-ui">Maasai Mara</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">Locations</div>
+          <div class="card-body">
+            <div>
+              <div class="loc-row">
+                <div><div class="loc-name">Nairobi</div><div class="loc-coord">-1.292, 36.822</div></div>
+                <span class="badge cyan">basecamp</span>
+              </div>
+              <div class="loc-row">
+                <div><div class="loc-name">Lake Nakuru</div><div class="loc-coord">-0.367, 36.080</div></div>
+                <span class="badge paid">park</span>
+              </div>
+              <div class="loc-row">
+                <div><div class="loc-name">Nakuru (Merica)</div><div class="loc-coord">-0.303, 36.080</div></div>
+                <span class="badge full">hotel</span>
+              </div>
+              <div class="loc-row">
+                <div><div class="loc-name">Maasai Mara</div><div class="loc-coord">-1.406, 35.008</div></div>
+                <span class="badge paid">park</span>
+              </div>
+            </div>
+            <a href="https://www.google.com/maps/dir/Nairobi/Lake+Nakuru/Maasai+Mara" target="_blank" class="map-link">→ Open route in Google Maps</a>
+          </div>
+          <div class="card-head" style="margin-top:0;">Trip dates</div>
+          <div class="card-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div><div class="stat-label">Departure</div><div style="font-weight:600;margin-top:4px;">Aug 1, 2026</div><div style="font-size:11px;color:var(--text-secondary);">JKIA · Nairobi</div></div>
+              <div><div class="stat-label">Return</div><div style="font-weight:600;margin-top:4px;">Aug 9, 2026</div><div style="font-size:11px;color:var(--text-secondary);">JKIA · Nairobi</div></div>
+            </div>
+            <div style="margin-top:14px;padding:10px;background:var(--bg-elevated);border-radius:6px;font-size:12px;color:var(--text-secondary);">
+              Timezone: Africa/Nairobi (EAT, UTC+3) &nbsp;·&nbsp; Duration: 9 days
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INCLUSIONS -->
+    <div class="panel" id="panel-inclusions">
+      <div class="space-y-4" id="inclusions-content"></div>
+    </div>
+
+    <!-- PRODUCTION -->
+    <div class="panel" id="panel-production">
+      <div class="space-y-4" id="production-content"></div>
+    </div>
+
+    <!-- SURVEYS -->
+    <div class="panel" id="panel-surveys">
+      <div class="space-y-4" id="surveys-content"></div>
+    </div>
+
+    <!-- PROFIT -->
+    <div class="panel" id="panel-profit">
+      <div class="space-y-4">
+        <div class="grid-4" id="profit-stats"></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">Revenue breakdown</div>
+            <div class="card-body" id="profit-revenue"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">Cost breakdown</div>
+            <div class="card-body" id="profit-costs"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head" style="color:var(--violet);">Production team — flights</div>
+          <div class="card-body" id="profit-flights"></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head" style="color:var(--green);">Ghost guest upside — AA Lodge</div>
+            <div class="card-body" id="profit-ghost"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">Scenario analysis — path to profit</div>
+            <div class="card-body" id="profit-scenarios"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head" style="color:var(--amber);">Per-guest P&L · $150 emergency fund</div>
+          <div class="card-body" id="profit-per-guest"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────
+const guests = [
+  { name: "Levi Richardson",        tier: "full", tripPrice: 4400, paid: 4400, owed: 0,    status: "paid" },
+  { name: "La Tijera + Andromeda",  tier: "full", tripPrice: 6000, paid: 6000, owed: 0,    status: "paid", couple: true, pricePerPerson: 3000, rooms: 1 },
+  { name: "Jamie Downs",            tier: "disc", tripPrice: 3700, paid: 3700, owed: 0,    status: "paid" },
+  { name: "Akil Williams",          tier: "full", tripPrice: 4400, paid: 3450, owed: 950,  status: "partial", blackGeo: true },
+  { name: "Carli McIntyre",         tier: "full", tripPrice: 4400, paid: 500,  owed: 3900, status: "partial", blackGeo: true },
+  { name: "Babacar Ba",             tier: "disc", tripPrice: 3800, paid: 3800, owed: 0,    status: "paid",    blackGeo: true },
+  { name: "Jonnie Mitchell",        tier: "disc", tripPrice: 3500, paid: 1700, owed: 1800, status: "partial" },
+  { name: "Royal Freeman",          tier: "disc", tripPrice: 3800, paid: 500,  owed: 3300, status: "partial" },
+  { name: "Monique Markey",         tier: "full", tripPrice: 4200, paid: 4200, owed: 0,    status: "paid",    blackGeo: true },
+  { name: "Makari Whittaker",       tier: "disc", tripPrice: 4000, paid: 0,    owed: 4000, status: "partial", note: "Akil Wade's cousin · confirmed coming" },
+];
+
+const documents = [
+  { guest: "Levi Richardson",       passport: "valid",    visa: "eTA approved", yellowFever: "yes",       insurance: "yes",              diet: "",                         medical: "" },
+  { guest: "La Tijera + Andromeda", passport: "valid",    visa: "eTA approved", yellowFever: "yes",       insurance: "yes",              diet: "La Tijera: Vegan (pescatarian) · Andromeda: Vegan + Gluten-Free", medical: "La Tijera: CITRUS ALLERGY — EpiPen carrier. Raw citrus life-threatening. Physically disabled, cannot lift heavy objects." },
+  { guest: "Jamie Downs",           passport: "valid",    visa: "eTA approved", yellowFever: "yes",       insurance: "yes",              diet: "",                         medical: "" },
+  { guest: "Akil Williams",         passport: "valid",    visa: "eTA pending",  yellowFever: "yes",       insurance: "no",               diet: "",                         medical: "" },
+  { guest: "Carli McIntyre",        passport: "valid",    visa: "not started",  yellowFever: "scheduled", insurance: "no",               diet: "",                         medical: "" },
+  { guest: "Babacar Ba",            passport: "valid",    visa: "eTA approved", yellowFever: "yes",       insurance: "yes",              diet: "Vegetarian",               medical: "Controllable asthma · shellfish allergy (mild — teary eyes, sneezing)" },
+  { guest: "Jonnie Mitchell",       passport: "valid",    visa: "eTA pending",  yellowFever: "scheduled", insurance: "no",               diet: "",                         medical: "Consulted doctor pre-trip (confirmed)" },
+  { guest: "Royal Freeman",         passport: "valid",    visa: "not started",  yellowFever: "yes",       insurance: "no",               diet: "",                         medical: "" },
+  { guest: "Monique Markey",        passport: "valid",    visa: "not started",  yellowFever: "no",        insurance: "no",               diet: "",                         medical: "" },
+  { guest: "Makari Whittaker",      passport: "unknown",  visa: "not started",  yellowFever: "not confirmed", insurance: "no",               diet: "",                         medical: "" },
+];
+
+const guestSurveys = [
+  { name: "Royal Freeman",          submitted: "Mar 10 2026", role: "guest",      dept: "LA",          africaBefore: false, diet: "",                         medical: "",                                              motivation: "Impact Work, Community, Business Networking",   ec: { name: "LaTayna Thomas", rel: "Mother", phone: "424-223-1513", email: "kaydtazz92@gmail.com" },        reflection: "How I see and go about things when it comes to my life goals, basketball goals and even my relationship.", profession: "Basketball player + stretch practitioner" },
+  { name: "Andromeda Ursa Conley",  submitted: "Mar 10 2026", role: "guest",      dept: "LA",          africaBefore: false, diet: "Vegan + Gluten-Free",      medical: "",                                              motivation: "Cultural Immersion, Impact Work, Personal Reset", ec: { name: "Andromeda Conley", rel: "Partner", phone: "503-869-5555", email: "drom@passitforwardla.org" },    reflection: "Gathering more inspiration that aligns closer to my Purpose / calling.",                          profession: "Non-profit organization" },
+  { name: "La Tijera Avery",        submitted: "Mar 28 2026", role: "guest",      dept: "LA",          africaBefore: true,  diet: "Vegan (pescatarian occasionally)", medical: "⚠ CITRUS ALLERGY — has EpiPen. Raw citrus could be life-threatening. Also: physically disabled, cannot lift heavy objects.", motivation: "Cultural Immersion, Impact Work, Community", ec: { name: "Andromeda Conley", rel: "Partner", phone: "503-869-5555", email: "drom@passitforwardla.org" },    reflection: "My perspective on how I will continue to impact the youth in this world as I grow internally.",   profession: "Nonprofit founder · Community Organizer · US Track & Field Paralympic Team coach" },
+  { name: "Brandon Joseph (Geo)",   submitted: "Mar 11 2026", role: "production", dept: "New York",    africaBefore: true,  diet: "Halal — no pork, no cilantro", medical: "Claustrophobia in back of vans with poor ventilation", motivation: "Impact Work, Community, Personal Reset",        ec: { name: "Eric Joseph", rel: "Father", phone: "504-296-1804", email: "ejoseph264@gmail.com" },            reflection: "Lifelong community support",                                                                      profession: "Blk Geo · Content / Social · BKT JTA team builder" },
+  { name: "Babacar Ba",             submitted: "Mar 11 2026", role: "guest",      dept: "NYC",         africaBefore: true,  diet: "Vegetarian",               medical: "Controllable asthma · shellfish allergy (mild — no shellfish in meals)", motivation: "Wildlife & Safari, Cultural Immersion, Community", ec: { name: "Aisse Ba", rel: "Sibling", phone: "312-622-3017", email: "ba.voyagellc@gmail.com" },         reflection: "Being inspired to begin developing my land in Senegal and bring other projects into fruition.",   profession: "Flight attendant + entrepreneur" },
+  { name: "Carli McIntyre",         submitted: "Mar 11 2026", role: "guest",      dept: "New Orleans", africaBefore: false, diet: "",                         medical: "",                                              motivation: "Cultural Immersion, Impact Work, Community",     ec: { name: "Alexis Theriot", rel: "Sister", phone: "985-518-2183", email: "atheriot2@outlook.com" },        reflection: "Deepening my world view and gaining lasting connections across the globe.",                       profession: "Actress + bartender" },
+  { name: "Jonnie Mitchell",        submitted: "2026",        role: "guest",      dept: "Charlotte",   africaBefore: false, diet: "",                         medical: "",                                              motivation: "Wildlife & Safari, Cultural Immersion, Community", ec: { name: "Alexis Greene", rel: "Spouse", phone: "704-860-9741", email: "jonniemitchell6@gmail.com" },  reflection: "The why I look at life",                                                                          profession: "Fraud analyst at Ameriprise Financial" },
+  { name: "Owen Daniels III",       submitted: "Mar 8 2026",  role: "trip-lead",  dept: "LA",          africaBefore: true,  diet: "Vegan",                    medical: "Knee soreness (occasional)",                    motivation: "Cultural Immersion, Impact Work, Community",     ec: { name: "Owen Daniels III", rel: "Brother", phone: "614-432-5231", email: "theoweneffect@gmail.com" }, reflection: "Moving at the speed of trust",                                                                    profession: "Works with kids + helps people travel" },
+];
+
+const itinerary = [
+  {
+    day: 1, date: "Aug 1", title: "Arrivals · Nairobi",
+    summary: "JKIA pickups, check in at Sarova Panafric Hotel. Opening Intentions gathering — the group comes together for the first time. We begin slowly, allowing the body to arrive before the journey begins.",
+    reflection: "People connect when they feel seen.",
+    tags: ["arrival","hotel"]
+  },
+  {
+    day: 2, date: "Aug 2", title: "Sheldrick · Giraffe Centre · Maasai Market",
+    summary: "Morning at Sheldrick Wildlife Trust and Giraffe Centre. Cultural context and shopping at the Maasai Market.",
+    tags: ["experience"]
+  },
+  {
+    day: 3, date: "Aug 3", title: "Africa AI Day · Nairobi",
+    summary: "A full Nairobi day dedicated to Africa AI — technology, innovation, and the future of the continent. Exploring how AI is shaping African communities, economies, and culture. Group experience and reflection.",
+    reflection: "The future of Africa is being written now.",
+    tags: ["experience","community"]
+  },
+  {
+    day: 4, date: "Aug 4", title: "Drive to Nakuru",
+    summary: "Scenic drive to Nakuru with a Great Rift Valley viewpoint stop. Hotel check-in at Merica. Group dinner.",
+    reflection: "This is where we stop watching and begin arriving.",
+    tags: ["transit"]
+  },
+  {
+    day: 5, date: "Aug 5", title: "Give Back · Giotto Community",
+    summary: "Full day of community give back in Giotto — food and livestock support in partnership with LUV Movement. Hands-on service, connection with local families, and shared presence in the community.",
+    reflection: "What did today reveal about gratitude, perspective, and responsibility?",
+    tags: ["luv","community"]
+  },
+  {
+    day: 6, date: "Aug 6", title: "Meet the Students · Summer Camp · Cookout",
+    summary: "Meet the Ascend Education Ecosystem students who will continue with us to The Mara. Summer camp activation — shared resources, movement, play, creativity, and a nature walk. Evening cookout with the students — food, music, and community around the fire.",
+    reflection: "The thread between us and the next generation.",
+    tags: ["community","meal"]
+  },
+  {
+    day: 7, date: "Aug 7", title: "Drive to Maasai Mara · The Handoff",
+    summary: "Long-haul to AA Lodge. The Handoff: a small group of Ascend Education students continue toward The Maasai Mara with us, preparing to witness The Great Migration. Sundowner upon arrival.",
+    tags: ["transit","hotel"]
+  },
+  {
+    day: 8, date: "Aug 8", title: "Mara safari · The Great Migration",
+    summary: "Sunrise + sunset game drives in the Mara. Witness The Great Migration. Bonfire gathering and dinner under the sky. Rest, wander, and be held by the land.",
+    reflection: "What did today remind me about myself that I forgot?",
+    tags: ["safari"]
+  },
+  {
+    day: 9, date: "Aug 9", title: "Return to Nairobi · Final Team Dinner",
+    summary: "Morning departure from The Mara. Shared goodbyes with Ascend students. Drive back to Nairobi · check into Sarova Panafric · final team dinner together — celebrating the journey.",
+    reflection: "What we experienced here returns with us.",
+    tags: ["transit","meal","hotel"]
+  },
+  {
+    day: 10, date: "Aug 10", title: "Departures",
+    summary: "Final group breakfast. Optional last-minute shopping and souvenirs. JKIA dropoffs · trip wrap.",
+    reflection: "We leave grounded, grateful, and charged.",
+    tags: ["departure"]
+  },
+];
+
+const lodging = [
+  {
+    id: "panafric", name: "Sarova Panafric Hotel", city: "Nairobi",
+    dates: "Aug 1, 2, 3 & 9", nights: 4, confirmed: true,
+    invoiceTotal: 16860, paidToDate: 5058, owed: 11802,
+    confirmedCost: 10200,
+    confirmedRoomsNote: "9 Single Deluxe (guests) + 3 Double Panafric (Owen+Akil Wade, Geo+Kuya, Pobee) + 2 Single Panafric (Mel, Jordan) = 14 rooms · 4 nights · note: original invoice quoted 3 nights — revised invoice needed",
+    nextPayment: { due: "July 18, 2026", note: "Final payment — 2 wks before departure", pastDue: false },
+    contact: { name: "Injai", role: "Hotel staff · Prepared invoice" },
+    coordinator: { name: "Melanie Otieno", role: "Travel Coordinator" },
+    bank: "ABSA Bank Kenya · Swift: BARCKENX · A/C: 0775002670 · Sort: 03 022",
+    roomBreakdown: [
+      { type: "Single Deluxe",    rate: 190, nights: 3, note: "BKTO guests",          count: 10, total: 5700 },
+      { type: "Single Panafric",  rate: 150, nights: 3, note: "Production crew",      count: 4,  total: 1800 },
+      { type: "Double Panafric",  rate: 180, nights: 3, note: "Per room (couple etc.)",count: 2,  total: 1080 },
+    ],
+    cancellationPolicy: null,
+    notes: "BB included · 16% VAT in rates · Arrivals night + Nairobi days + final night",
+    mapsUrl: "https://maps.google.com/?q=Sarova+Panafric+Hotel+Nairobi"
+  },
+  {
+    id: "merica", name: "Merica Hotel", city: "Nakuru",
+    dates: "Aug 4–6", nights: 3, confirmed: true,
+    invoiceTotal: 14040, paidToDate: 2808, owed: 11232,
+    confirmedCost: 4791,
+    confirmedRoomsNote: "9 Deluxe single (guests) + 3 Superior Twin (Owen+Akil Wade, Geo+Kuya, Pobee) + 2 Superior Single (Mel, Jordan) = 14 rooms · 3 nights · note: original invoice quoted 4 nights — revised invoice needed",
+    nextPayment: { due: "July 18, 2026", note: "Final payment — 2 wks before departure", pastDue: false },
+    contact: { name: "Sharon Rotich", role: "Sales & Marketing", phone: "+254726398641" },
+    bank: "Merica Holdings Limited · Access Bank PLC-Nakuru",
+    roomBreakdown: [
+      { type: "Deluxe single",    rate: 114, nights: 4, note: "BKTO guests",    count: 20, total: 9120 },
+      { type: "Superior single",  rate: 98,  nights: 4, note: "Production crew", count: 10, total: 3920 },
+      { type: "Superior twin",    rate: 125, nights: 4, note: "Per room",        count: 2,  total: 1000 },
+    ],
+    cancellationPolicy: "Up to 14 days: 50% fee · Within 2 weeks: 100% cancellation fee",
+    notes: "Half board · 16% VAT + 2% catering levy included · Pool and restaurant on-site",
+    mapsUrl: "https://maps.google.com/?q=Merica+Hotel+Nakuru"
+  },
+  {
+    id: "aa-lodge", name: "AA Lodge Maasai Mara", city: "Maasai Mara",
+    dates: "Aug 7–8", nights: 2, confirmed: true,
+    invoiceTotal: 35002, paidToDate: 12302, owed: 22700,
+    confirmedCost: 17302,
+    confirmedRoomsNote: "9 single guest rooms ($500ea) + 3 double production ($800ea) + 1 family room Mel+Jordan ($1,250) + park fees 15 NR ($6,000) + residents ($152) + 4 Land Cruisers ($3,000)",
+    nextPayment: { amount: 22700, due: "July 18, 2026", note: "Balance to Peter · total adjusts with final headcount", pastDue: false },
+    contact: { name: "Peter", role: "AA Lodge Reservations" },
+    bank: null,
+    roomBreakdown: [
+      { type: "Single room",    rate: 250, nights: 2, note: "Guest rooms (NR)", count: 9, total: 4500 },
+      { type: "Double room",    rate: 400, nights: 2, note: "Production crew (boys)",    count: 16, total: 12800 },
+      { type: "Family room",    rate: 625, nights: 2, note: "Mel + Jordan + Ascend students", count: 2,  total: 2500 },
+      { type: "Park fees (NR)", rate: 400, nights: null, note: "$200/person × 2 days · 29 NR",count: 29, total: 11600 },
+      { type: "Transport",      rate: null, nights: null, note: "4 Land Cruisers × $250 × 3 days", count: 4, total: 3000 },
+    ],
+    cancellationPolicy: "9 non-refundable + 9 refundable rooms — see AA Lodge contract",
+    notes: "Full board included · Sunrise & sunset game drives · 9 NR + 9 refundable rooms",
+    mapsUrl: "https://maps.google.com/?q=AA+Lodge+Maasai+Mara"
+  }
+];
+
+const transport = [
+  { id:"t1",  day:"Day 1",  date:"2026-08-01", type:"Airport pickup",   from:"JKIA",         to:"Panafric Hotel",         vehicle:"Van (12 pax)",          driver:"Samuel K.",              status:"confirmed" },
+  { id:"t2",  day:"Day 2",  date:"2026-08-02", type:"City transfer",    from:"Panafric",     to:"Sheldrick + Giraffe",    vehicle:"Van (12 pax)",          driver:"Samuel K.",              status:"confirmed" },
+  { id:"t3",  day:"Day 3",  date:"2026-08-03", type:"Africa AI Day",    from:"Panafric",     to:"Nairobi (AI event)",     vehicle:"Van (12 pax)",          driver:"Samuel K.",              status:"confirmed" },
+  { id:"t4",  day:"Day 4",  date:"2026-08-04", type:"Long-haul",        from:"Nairobi",      to:"Nakuru (Merica)",        vehicle:"4×4 Land Cruiser ×2",   driver:"Samuel K. + Joseph M.", status:"confirmed" },
+  { id:"t5",  day:"Day 5",  date:"2026-08-05", type:"Give Back · Giotto", from:"Merica",     to:"Giotto community",       vehicle:"Van (12 pax)",          driver:"Samuel K.",              status:"confirmed" },
+  { id:"t6",  day:"Day 6",  date:"2026-08-06", type:"Students + Camp",  from:"Merica",       to:"Ascend + cookout",       vehicle:"Van (12 pax)",          driver:"Samuel K.",              status:"confirmed" },
+  { id:"t7",  day:"Day 7",  date:"2026-08-07", type:"Long-haul",        from:"Nakuru",       to:"Maasai Mara (AA Lodge)", vehicle:"4×4 Land Cruiser ×2",   driver:"Samuel K. + Joseph M.", status:"confirmed" },
+  { id:"t8",  day:"Day 8",  date:"2026-08-08", type:"Game drive",       from:"AA Lodge",     to:"Mara reserve",           vehicle:"Safari open-roof ×2",   driver:"Local Mara guides",      status:"confirmed" },
+  { id:"t9",  day:"Day 9",  date:"2026-08-09", type:"Return to Nairobi",from:"Mara",         to:"Panafric Hotel",         vehicle:"4×4 Land Cruiser ×2",   driver:"Samuel K.",              status:"confirmed" },
+  { id:"t10", day:"Day 10", date:"2026-08-10", type:"Airport dropoff",  from:"Panafric",     to:"JKIA",                   vehicle:"Van (12 pax)",          driver:"Samuel K.",              status:"confirmed" },
+];
+
+const contacts = [
+  { role: "Trip lead",           name: "Owen",          phone: "+1 ...",             email: "theoweneffect@gmail.com" },
+  { role: "Ground operator",     name: "Samuel K.",     phone: "+254 7XX XXX XXX",   email: "" },
+  { role: "Co-driver / 4×4",    name: "Joseph M.",     phone: "+254 7XX XXX XXX",   email: "" },
+  { role: "Panafric Hotel",      name: "Front desk",    phone: "+254 20 XXX XXXX",   email: "reservations@panafric.co.ke" },
+  { role: "Merica Hotel",        name: "Sharon Rotich", phone: "+254726398641",      email: "sales@merica.co.ke" },
+  { role: "AA Lodge Mara",       name: "Reservations",  phone: "+254 7XX XXX XXX",   email: "" },
+  { role: "Sheldrick Trust",     name: "Bookings",      phone: "+254 20 230 1396",   email: "bookings@sheldrickwildlifetrust.org" },
+  { role: "US Embassy Nairobi",  name: "ACS Unit",      phone: "+254 20 363 6000",   email: "" },
+];
+
+const experiences = [
+  { name: "Sheldrick Wildlife Trust", costPerGuest: 100,   day: 2, status: "tickets-pending", note: "Confirm group rate — may be $75" },
+  { name: "Giraffe Centre",           costPerGuest: 50,    day: 2, status: "tickets-pending" },
+  { name: "Maasai Market",            costPerGuest: 0,     day: 2, status: "included",        note: "Cultural visit — personal purchases at own cost" },
+  { name: "Maasai Mara reserve fee",  costPerGuest: 90,    day: 7, status: "included",        note: "Included in AA Lodge invoice" },
+  { name: "Camp cookout",             costPerGuest: 45,    day: 8, status: "deposit-paid" },
+  { name: "LUV Movement — Giotto community", costPerGuest: 100, day: 5, status: "wired",     note: "Food + livestock support · Giotto community" },
+  { name: "Ascend Education Ecosystem", costPerGuest: 0,   day: 5, status: "included",        note: "School visit — play, creativity, nature walk with students" },
+];
+
+const attribution = [
+  {
+    agent: "Owen", color: "cyan", headcount: 5,
+    guests: ["Levi Richardson","La Tijera + Andromeda","Jonnie Mitchell","Royal Freeman"],
+    note: "La Tijera + Andromeda count as 2 guests"
+  },
+  {
+    agent: "Kuya", color: "violet", headcount: 1,
+    guests: ["Jamie Downs"]
+  },
+  {
+    agent: "Blk Geo", color: "green", headcount: 4,
+    guests: ["Akil Williams","Carli McIntyre","Babacar Ba","Monique Markey"]
+  }
+];
+
+const preDepartureTasks = [
+  {
+    category: "Flights", icon: "✈", status: "critical",
+    items: [
+      { task: "Confirm all guests have purchased international flights", status: "critical", note: "No confirmed flights yet — departure Aug 1" },
+      { task: "Share recommended flight options + arrival window", status: "pending", note: "Target: guests land Aug 1 by 2pm EAT" },
+      { task: "Collect flight itineraries from all 11 confirmed guests", status: "pending", note: "Needed for JKIA pickup coordination" },
+    ]
+  },
+  {
+    category: "WhatsApp Group", icon: "💬", status: "critical",
+    items: [
+      { task: "Create Kenya 2026 WhatsApp group", status: "critical", note: "Owen to create + add all 11 confirmed guests" },
+      { task: "Send welcome message + trip overview in group", status: "pending", note: "After group is created" },
+      { task: "Pin key dates, payment deadlines, and doc checklist", status: "pending", note: "" },
+    ]
+  },
+  {
+    category: "Group Meet + Orientation", icon: "📋", status: "pending",
+    items: [
+      { task: "Schedule group orientation for confirmed guests", status: "pending", note: "Virtual or in-person — target June or early July" },
+      { task: "Prep orientation deck: itinerary, packing list, safety briefing", status: "pending", note: "" },
+      { task: "Send pre-departure packet to all confirmed guests", status: "pending", note: "eTA instructions, insurance info, packing guide" },
+    ]
+  },
+  {
+    category: "Production", icon: "🎬", status: "critical",
+    items: [
+      { task: "Confirm who from production crew is coming on the trip", status: "critical", note: "TBD — finalize crew list now" },
+      { task: "Calculate production costs: flights, lodging, meals", status: "pending", note: "Add to budget if not guest-covered" },
+      { task: "Assign content roles: photographer, videographer, social", status: "pending", note: "" },
+    ]
+  },
+];
+
+const pipeline = [];
+
+const productionCrew = [
+  { name: "Owen",             role: "Trip Lead / Director",   status: "confirmed", roomPartner: "Akil Wade", note: "" },
+  { name: "Pobee",            role: "Photographer",           status: "confirmed", roomPartner: "TBD Editor",       note: "" },
+  { name: "Geo (Brandon Joseph)", role: "Content / Social · Blk Geo", status: "confirmed", roomPartner: "Kuya", note: "" },
+  { name: "Kuya",             role: "Videographer",           status: "confirmed", roomPartner: "Geo",       note: "" },
+  { name: "Akil Wade",        role: "Production Crew",        status: "confirmed", roomPartner: "Owen",      note: "Shares with Owen" },
+  { name: "TBD Editor",       role: "Editor",                 status: "hopeful",   roomPartner: "Pobee",     note: "Looking to bring — TBD" },
+  { name: "Saint",            role: "TBD",                    status: "hopeful",   roomPartner: "TBD",       note: "" },
+  { name: "Mel (Melanie O.)", role: "Travel Coordinator",     status: "confirmed", roomPartner: "Jordan (AA only)", note: "Costs covered · Own room at Panafric + Merica" },
+  { name: "Jordan",           role: "TBD",                    status: "confirmed", roomPartner: "Mel (AA only)",    note: "Costs covered · Own room at Panafric + Merica" },
+];
+
+const rooms = {
+  panafric: {
+    roomType: "Double Panafric (boys) / Single Panafric (Mel & Jordan)",
+    productionRooms: [
+      { occupants: "Owen + Akil Wade",         type: "Double Panafric (shared)", status: "confirmed",  note: "Akil Wade — production crew" },
+      { occupants: "Geo + Kuya",          type: "Double Panafric (shared)", status: "confirmed" },
+      { occupants: "Pobee + TBD Editor",  type: "Double Panafric (shared)", status: "confirmed", note: "Pobee confirmed · TBD Editor spot open" },
+      { occupants: "Mel (Melanie O.)",    type: "Single Panafric",          status: "confirmed", note: "Own room · costs covered" },
+      { occupants: "Jordan",              type: "Single Panafric",          status: "confirmed", note: "Own room · costs covered" },
+      { occupants: "Saint",               type: "Single Panafric",          status: "hopeful" },
+    ]
+  },
+  merica: {
+    roomType: "Superior Twin (boys) / Superior Single (Mel & Jordan)",
+    productionRooms: [
+      { occupants: "Owen + Akil Wade",         type: "Superior Twin (shared)", status: "confirmed",  note: "Akil Wade — production crew" },
+      { occupants: "Geo + Kuya",          type: "Superior Twin (shared)", status: "confirmed" },
+      { occupants: "Pobee + TBD Editor",  type: "Superior Twin (shared)", status: "confirmed", note: "Pobee confirmed · TBD Editor spot open" },
+      { occupants: "Mel (Melanie O.)",    type: "Superior Single",        status: "confirmed", note: "Own room · costs covered" },
+      { occupants: "Jordan",              type: "Superior Single",        status: "confirmed", note: "Own room · costs covered" },
+      { occupants: "Saint",               type: "Superior Single",        status: "hopeful" },
+    ]
+  },
+  aaLodge: {
+    contracted: { nr: 9, r: 9, total: 18 },
+    guestRooms: [
+      { occupant: "La Tijera + Andromeda", type: "Single (shared · 1 room · 2 guests · $3k/person)", status: "committed" },
+      { occupant: "Levi Richardson",       type: "Single",  status: "committed" },
+      { occupant: "Akil Williams",         type: "Single",  status: "committed" },
+      { occupant: "Jamie Downs",           type: "Single",  status: "committed" },
+      { occupant: "Carli McIntyre",        type: "Single",  status: "committed" },
+      { occupant: "Babacar Ba",            type: "Single",  status: "committed" },
+      { occupant: "Jonnie Mitchell",       type: "Single",  status: "committed" },
+      { occupant: "Royal Freeman",         type: "Single",  status: "committed" },
+      { occupant: "Monique Markey",        type: "Single",  status: "committed" },
+      { occupant: "Makari Whittaker",      type: "Single",  status: "committed" },
+    ],
+    productionRooms: [
+      { occupants: "Owen + Akil Wade",         type: "Double (shared)",      status: "confirmed",  note: "$400/nt" },
+      { occupants: "Geo + Kuya",          type: "Double (shared)",      status: "confirmed",  note: "$400/nt" },
+      { occupants: "Pobee + TBD Editor",  type: "Double (shared)",      status: "confirmed",  note: "Pobee confirmed · TBD Editor spot open · $400/nt" },
+      { occupants: "Mel + Jordan",        type: "Family Room (shared)", status: "confirmed",  note: "With Ascend students · costs covered · $625/nt" },
+      { occupants: "Saint",               type: "Single",               status: "hopeful",    note: "$250/nt" },
+    ],
+    pipelineRooms: []
+  }
+};
+
+const guestCount = guests.reduce((s, g) => s + (g.couple ? 2 : 1), 0); // 10 — couple counts as 2
+
+const BALANCE_DEADLINE = "June 15, 2026";
+const DEPARTURE_DATE   = "August 1, 2026";
+
+const flights = [
+  { guest: "Levi Richardson",       origin: "",  flightNo: "", departure: "", arrival: "", airline: "", status: "not-booked" },
+  { guest: "La Tijera + Andromeda", origin: "",  flightNo: "", departure: "", arrival: "", airline: "", status: "not-booked" },
+  { guest: "Jamie Downs",           origin: "",  flightNo: "", departure: "", arrival: "", airline: "", status: "not-booked" },
+  { guest: "Akil Williams",         origin: "",  flightNo: "", departure: "", arrival: "", airline: "", status: "not-booked" },
+  { guest: "Akil Wade",             origin: "",  flightNo: "", departure: "", arrival: "", airline: "", status: "not-booked" },
+  { guest: "Carli McIntyre",        origin: "",  flightNo: "", departure: "", arrival: "", airline: "", status: "not-booked" },
+  { guest: "Babacar Ba",            origin: "",  flightNo: "", departure: "", arrival: "", airline: "", status: "not-booked" },
+  { guest: "Jonnie Mitchell",       origin: "",  flightNo: "", departure: "", arrival: "", airline: "", status: "not-booked" },
+  { guest: "Royal Freeman",         origin: "",  flightNo: "", departure: "", arrival: "", airline: "", status: "not-booked" },
+  { guest: "Monique Markey",        origin: "",  flightNo: "", departure: "", arrival: "", airline: "", status: "not-booked" },
+  { guest: "Makari Whittaker",      origin: "",  flightNo: "", departure: "", arrival: "", airline: "", status: "not-booked" },
+];
+
+const travelAdvisories = [
+  { country: "Kenya",       flag: "🇰🇪", level: 2, label: "Exercise Increased Caution", relevance: "Destination", detail: "Updated March 17, 2025. Do Not Travel zones: Kenya-Somalia border counties (Garissa, Wajir, Mandera), Tana River County, coastal areas north of Malindi — terrorism & kidnapping risk. Reconsider Travel: Nairobi neighborhoods Eastleigh + Kibera. West Pokot + western Turkana — banditry. Our itinerary (Nairobi CBD, Nakuru, Maasai Mara) is outside all flagged zones — standard group travel precautions apply." },
+  { country: "Tanzania",    flag: "🇹🇿", level: 2, label: "Exercise Increased Caution", relevance: "Bordering",   detail: "Petty crime in tourist areas. No direct impact on Kenya itinerary." },
+  { country: "Uganda",      flag: "🇺🇬", level: 2, label: "Exercise Increased Caution", relevance: "Bordering",   detail: "Terrorism risk in some areas. No direct impact on Kenya itinerary." },
+  { country: "Ethiopia",    flag: "🇪🇹", level: 3, label: "Reconsider Travel",          relevance: "Bordering",   detail: "Civil conflict in Tigray/Amhara regions. Ethiopia is north of Kenya — does not affect Nairobi–Nakuru–Mara route." },
+  { country: "Somalia",     flag: "🇸🇴", level: 4, label: "Do Not Travel",              relevance: "Bordering",   detail: "Terrorism, civil unrest. NE Kenya border region elevated risk. Stay away from border areas — not on itinerary." },
+  { country: "South Sudan", flag: "🇸🇸", level: 4, label: "Do Not Travel",              relevance: "Regional",    detail: "Armed conflict. NW Kenya border area. Not near itinerary." },
+  { country: "DRC",         flag: "🇨🇩", level: 4, label: "Do Not Travel (some areas)", relevance: "Regional",    detail: "Eastern DRC armed conflict. Not near itinerary." },
+];
+
+const healthAdvisories = [
+  { name: "Ebola — Regional Response Active", level: "monitor", flag: "🦠", status: "Kenya MoH scaled up surveillance + border measures · May 25, 2026", detail: "No confirmed Ebola cases in Kenya. Kenya MoH activated enhanced surveillance and border response on May 25, 2026 as a precautionary measure due to ongoing regional Ebola activity. WHO's Emergency Hub at JKIA (Nairobi) is processing Ebola response logistics for the DRC/Uganda region (May 22, 2026). Expect enhanced health screening at JKIA on arrival Aug 1. Nairobi–Nakuru–Maasai Mara corridor is not affected.", action: "Ensure all guests have yellow fever cards. Brief group on JKIA health screening on arrival. Monitor WHO + Kenya MoH updates through July 2026." },
+  { name: "Yellow fever",              level: "required", flag: "💉", status: "Vaccine required for travel",                        detail: "Yellow fever vaccination is required for entry into Kenya from certain countries. All guests must carry their yellow card (International Certificate of Vaccination). Guests coming from endemic countries must have vaccination at least 10 days before travel.", action: "Confirm all guests have yellow fever cards before July 15." },
+];
+
+const tagColors = { arrival:"cyan", departure:"cyan", hotel:"full", transit:"neutral", safari:"paid", experience:"disc", meal:"amber", lov:"red", luv:"red", community:"red" };
+
+const fmt = n => "$" + Number(n).toLocaleString("en-US", { maximumFractionDigits: 0 });
+
+// ─── COUNTDOWN ───────────────────────────────────────────────────────
+function updateCountdown() {
+  const departure = new Date("2026-08-01");
+  const now = new Date();
+  const diff = Math.ceil((departure - now) / (1000 * 60 * 60 * 24));
+  document.getElementById("h-tminus").textContent = diff + "d";
+}
+updateCountdown();
+
+// ─── CHARTS ──────────────────────────────────────────────────────────
+function initCharts() {
+  const gridColor = "rgba(31,41,55,0.8)";
+  const tickColor = "#8B95A7";
+  Chart.defaults.color = tickColor;
+
+  // Pie
+  new Chart(document.getElementById("chart-pie"), {
+    type: "doughnut",
+    data: {
+      labels: ["Collected","Outstanding"],
+      datasets: [{ data: [28250, 13950], backgroundColor: ["#10B981","#F59E0B"], borderColor: "#0A0E14", borderWidth: 3, hoverOffset: 4 }]
+    },
+    options: {
+      cutout: "62%", responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => " " + fmt(ctx.raw) } } }
+    }
+  });
+
+  // Guest balance bar
+  const sorted = [...guests].sort((a,b) => b.owed - a.owed);
+  new Chart(document.getElementById("chart-bar"), {
+    type: "bar",
+    data: {
+      labels: sorted.map(g => g.name.split(" ")[0]),
+      datasets: [
+        { label: "Paid", data: sorted.map(g => g.paid), backgroundColor: "#10B981", stack: "a", borderRadius: { topLeft:0, topRight:0 } },
+        { label: "Owed", data: sorted.map(g => g.owed), backgroundColor: "#F59E0B", stack: "a", borderRadius: { topLeft:3, topRight:3 } },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      scales: {
+        x: { grid: { color: gridColor }, ticks: { color: tickColor, font: { size: 10 } } },
+        y: { grid: { color: gridColor }, ticks: { color: tickColor, callback: v => "$" + (v/1000).toFixed(0) + "k" } }
+      },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => " " + fmt(ctx.raw) } } }
+    }
+  });
+
+}
+
+// ─── RENDER PANELS ───────────────────────────────────────────────────
+
+// Chase list
+function renderChaseList() {
+  const owing = guests.filter(g => g.owed > 0).sort((a,b) => b.owed - a.owed);
+  document.getElementById("chase-list").innerHTML = owing.map(g => `
+    <div class="chase-row">
+      <div>
+        <div class="chase-name">${g.name}</div>
+        <div style="font-size:11px;color:var(--text-muted);">${fmt(g.paid)} paid · ${Math.round(g.paid/g.tripPrice*100)}% complete</div>
+      </div>
+      <div class="chase-owed">${fmt(g.owed)} owed</div>
+    </div>
+  `).join("");
+}
+
+// Alerts
+function renderAlerts() {
+  const critical = [], warning = [], info = [];
+
+  // Visas not started
+  const notStarted = documents.filter(d => d.visa === "not started");
+  notStarted.forEach(d => {
+    critical.push({ title: `${d.guest} — visa not started`, desc: "Kenya eTA takes 3–5 business days. With 50 days to departure, this needs to happen this week." });
+  });
+
+  // June 15 balance deadline
+  const daysToDeadline = Math.ceil((new Date("2026-06-15") - new Date()) / (1000*60*60*24));
+  const owingGuests = guests.filter(g => g.owed > 0);
+  const totalOwing = owingGuests.reduce((s,g) => s+g.owed, 0);
+  critical.push({ title: `Guest balance deadline: June 15, 2026 — ${daysToDeadline} days away`, desc: `${owingGuests.length} guests owe a combined ${fmt(totalOwing)}. Deadline is June 15. Anyone who hasn't paid in full by then risks losing their spot. Send payment reminders NOW: ${owingGuests.map(g=>g.name.split(" ")[0]).join(", ")}.` });
+
+  // La Tijera citrus allergy
+  critical.push({ title: "La Tijera Avery — CITRUS ALLERGY · EpiPen required on trip", desc: "La Tijera has a severe citrus allergy and carries an EpiPen. Raw citrus fruits could be life-threatening. Notify all properties and drivers: NO raw citrus in meals, beverages, or garnishes for this guest. Confirm EpiPen is packed and accessible throughout the journey. Also note: La Tijera is physically disabled and cannot lift heavy objects — assist with luggage at all transfers." });
+
+  // AA Lodge past due
+  critical.push({ title: "AA Lodge — $22,700 balance due to Peter", desc: "Total invoice: $35,002 · Paid so far: $12,302 · Balance: $22,700. Note: final total may adjust if confirmed guest count changes the room count. Contact Peter to confirm balance and final payment schedule." });
+
+  // Survey medical flags
+  warning.push({ title: "Babacar Ba — shellfish allergy + asthma · notify properties", desc: "Babacar has a shellfish allergy (mild — teary eyes, sneezing, airways tighten if eaten) and controllable asthma. Flag with all three properties and Samuel (driver): no shellfish in Babacar's meals. Confirm he has any asthma inhaler/medication packed for the trip." });
+  warning.push({ title: "Geo (Brandon Joseph) — claustrophobia · van seating", desc: "Brandon experiences claustrophobia in the back of vans with little ventilation. Seat him near a window or at the front of the van on all transfers (Days 3, 5, 6, 8). Brief Samuel on this before departure." });
+
+  // Monique onboarding
+  warning.push({ title: "Monique Markey — paid in full, docs not started", desc: "Payment confirmed ($4,200). Still needs: Kenya eTA (not started), yellow fever vaccine, and travel insurance. Send welcome packet and document checklist ASAP." });
+
+  // Dietary overview from surveys
+  info.push({ title: "Dietary requirements from guest surveys — brief all properties", desc: "Known dietary needs: La Tijera — Vegan (pescatarian, NO raw citrus / EpiPen) · Andromeda — Vegan + Gluten-Free · Babacar — Vegetarian, no shellfish · Brandon (Geo) — Halal, no pork, no cilantro · Owen — Vegan. Send dietary list to Panafric, Merica, and AA Lodge at least 2 weeks before arrival." });
+
+  // Outstanding balances
+  const bigOwers = guests.filter(g => g.owed >= 3000);
+  bigOwers.forEach(g => {
+    warning.push({ title: `${g.name} — ${fmt(g.owed)} outstanding`, desc: `Only ${fmt(g.paid)} of ${fmt(g.tripPrice)} paid. Send a direct payment reminder now.` });
+  });
+  const smallOwers = guests.filter(g => g.owed > 0 && g.owed < 3000);
+  smallOwers.forEach(g => {
+    info.push({ title: `${g.name} — ${fmt(g.owed)} remaining`, desc: `${Math.round(g.paid/g.tripPrice*100)}% paid. Follow up for final balance.` });
+  });
+
+  // Insurance
+  const noInsurance = documents.filter(d => d.insurance === "no");
+  info.push({ title: `Travel insurance — all guests being notified to obtain coverage`, desc: `${noInsurance.length} guests currently have no insurance on file: ${noInsurance.map(d => d.guest.split(" ")[0]).join(", ")}. Owen is sending travel insurance requirements to all guests. Medical evacuation from Maasai Mara is expensive — require proof before departure. Passport is the only document confirmed across the group at this stage.` });
+
+  // Flights not booked
+  warning.push({ title: "No guests have confirmed flights yet", desc: "Departure is Aug 1, 2026. No one has confirmed their international flights. Send flight guidance to all 11 guests immediately — JKIA arrival window, airline options, and pickup coordination." });
+
+  // Tickets not booked
+  warning.push({ title: "Sheldrick Trust + Giraffe Centre tickets not booked", desc: "Day 2 experiences. Book online in advance — Sheldrick Trust requires reservations. $75/guest each = $1,650 total." });
+
+  // Yellow fever scheduled
+  const yfScheduled = documents.filter(d => d.yellowFever === "scheduled");
+  if (yfScheduled.length) info.push({ title: `${yfScheduled.length} guests have yellow fever vaccine scheduled but not confirmed`, desc: `${yfScheduled.map(d => d.guest.split(" ")[0]).join(", ")} — confirm completion and get their vaccine cards.` });
+
+  // Kevion refund
+  info.push({ title: "Kevion Williams — $500 deposit refund in process", desc: "Kevion is not coming on the trip. His $500 deposit is being returned. Confirm transfer and mark resolved." });
+
+  // Robert deposit held
+  info.push({ title: "Robert McCorke removed — $500 deposit held", desc: "Robert is no longer on the trip. His $500 deposit is being kept. No refund owed." });
+
+
+  // eTA pending
+  const etaPending = documents.filter(d => d.visa === "eTA pending");
+  etaPending.forEach(d => info.push({ title: `${d.guest} — eTA pending`, desc: "Processing 3–5 business days. Monitor and confirm approval." }));
+
+  const build = (items, cls) => items.map(item => `
+    <div class="alert-item">
+      <div class="alert-dot ${cls}"></div>
+      <div>
+        <div class="alert-cat ${cls}">${cls.toUpperCase()}</div>
+        <div class="alert-title">${item.title}</div>
+        <div class="alert-desc">${item.desc}</div>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("alerts-critical").innerHTML = build(critical, "critical");
+  document.getElementById("alerts-warning").innerHTML = build(warning, "warning");
+  document.getElementById("alerts-info").innerHTML = build(info, "info");
+}
+
+// Guests table
+function renderGuests() {
+  const docMap = {};
+  documents.forEach(d => { docMap[d.guest] = d; });
+
+  const agentMap = {};
+  attribution.forEach(a => { a.guests.forEach(n => { agentMap[n] = { agent: a.agent, color: a.color }; }); });
+
+  function docScore(doc) {
+    if (!doc) return "unknown";
+    const issues = [
+      doc.passport !== "valid",
+      doc.visa !== "eTA approved",
+      doc.yellowFever !== "yes",
+      doc.insurance !== "yes",
+    ].filter(Boolean).length;
+    if (issues === 0) return "clear";
+    if (issues <= 2) return "issues";
+    return "critical";
+  }
+
+  const sorted = [...guests].sort((a,b) => b.owed - a.owed);
+  document.getElementById("guests-body").innerHTML = sorted.map(g => {
+    const pct = Math.round(g.paid / g.tripPrice * 100);
+    const doc = docMap[g.name];
+    const score = docScore(doc);
+    const docBadge = { clear: '<span class="badge paid">Ready</span>', issues: '<span class="badge partial">Issues</span>', critical: '<span class="badge no">Critical</span>', unknown: '<span class="badge neutral">—</span>' }[score];
+    const agentInfo = agentMap[g.name];
+    return `
+      <tr>
+        <td>
+          <div style="font-weight:500;">${g.name}</div>
+          ${g.couple ? '<div style="font-size:11px;color:var(--cyan);">couple · 1 room · 2 people · $3,000/person</div>' : ''}
+          ${agentInfo ? `<div style="font-size:10px;color:var(--${agentInfo.color});margin-top:1px;">via ${agentInfo.agent}</div>` : ''}
+          ${g.blackGeo ? '<div style="font-size:10px;color:var(--violet);">Black Geo</div>' : ''}
+        </td>
+        <td><span class="badge ${g.tier}">${g.tier === "full" ? "Full" : "Disc"}</span></td>
+        <td class="mono" style="text-align:right;">
+          ${fmt(g.tripPrice)}
+          ${g.couple ? `<div style="font-size:10px;color:var(--text-muted);">${fmt(g.pricePerPerson)}/person</div>` : ''}
+        </td>
+        <td class="mono" style="text-align:right;color:var(--green);">${fmt(g.paid)}</td>
+        <td class="mono" style="text-align:right;color:var(--amber);">${g.owed > 0 ? fmt(g.owed) : "—"}</td>
+        <td><span class="badge ${g.status}">${g.status === "paid" ? "Paid in full" : "Partial"}</span></td>
+        <td>${docBadge}</td>
+        <td style="min-width:120px;">
+          <div class="progress-wrap">
+            <div class="progress-bar"><div class="progress-fill ${pct === 100 ? "green" : "amber"}" style="width:${pct}%"></div></div>
+            <div class="progress-pct">${pct}%</div>
+          </div>
+        </td>
+      </tr>`;
+  }).join("");
+}
+
+// Documents
+function renderDocuments() {
+  const issues = documents.filter(d =>
+    d.passport !== "valid" || d.visa !== "eTA approved" || d.yellowFever === "scheduled" || d.insurance === "no"
+  ).length;
+  document.getElementById("doc-issues-count").textContent = issues;
+
+  function badgeVisa(v) {
+    if (v === "eTA approved") return '<span class="badge approved">' + v + '</span>';
+    if (v === "eTA pending") return '<span class="badge partial">' + v + '</span>';
+    if (v === "not started") return '<span class="badge no">' + v + '</span>';
+    return '<span class="badge neutral">' + v + '</span>';
+  }
+  function badgePassport(v) {
+    if (v === "valid") return '<span class="badge paid">valid</span>';
+    return '<span class="badge no">' + v + '</span>';
+  }
+  function badgeYF(v) {
+    if (v === "yes") return '<span class="badge paid">confirmed</span>';
+    if (v === "scheduled") return '<span class="badge partial">scheduled</span>';
+    return '<span class="badge no">' + v + '</span>';
+  }
+  function badgeIns(v) {
+    if (v === "yes") return '<span class="badge paid">yes</span>';
+    return '<span class="badge no">no</span>';
+  }
+  function readyBadge(d) {
+    if (d.passport === "valid" && d.visa === "eTA approved" && d.yellowFever === "yes" && d.insurance === "yes")
+      return '<span class="badge paid">✓ Ready</span>';
+    if (d.passport === "renewing" || d.visa === "not started")
+      return '<span class="badge no">Critical</span>';
+    return '<span class="badge partial">In progress</span>';
+  }
+
+  document.getElementById("docs-body").innerHTML = documents.map(d => `
+    <tr>
+      <td style="font-weight:500;">${d.guest}</td>
+      <td>${badgePassport(d.passport)}</td>
+      <td>${badgeVisa(d.visa)}</td>
+      <td>${badgeYF(d.yellowFever)}</td>
+      <td>${badgeIns(d.insurance)}</td>
+      <td>${readyBadge(d)}</td>
+    </tr>`).join("");
+}
+
+// Itinerary
+function renderItinerary() {
+  document.getElementById("itinerary-list").innerHTML = itinerary.map(d => `
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-day">Day ${d.day} · ${d.date}</div>
+      <div class="tl-title">${d.title}</div>
+      <div class="tl-summary">${d.summary}</div>
+      ${d.reflection ? `<div style="margin-top:8px;padding:7px 12px;background:rgba(139,92,246,.07);border-left:2px solid rgba(139,92,246,.4);border-radius:0 6px 6px 0;font-size:11px;color:var(--violet);font-style:italic;">${d.reflection}</div>` : ""}
+      <div class="tl-tags" style="margin-top:8px;">${d.tags.map(t => `<span class="badge ${tagColors[t] || "neutral"}">${t}</span>`).join("")}</div>
+    </div>
+  `).join("");
+}
+
+// Lodging
+function renderLodging() {
+  const totalInvoice = lodging.reduce((s, l) => s + l.invoiceTotal, 0);
+  const totalPaid    = lodging.reduce((s, l) => s + l.paidToDate, 0);
+  const totalOwed    = lodging.reduce((s, l) => s + l.owed, 0);
+
+  const summary = `
+    <div class="grid-3">
+      <div class="stat-card cyan" style="padding:14px;">
+        <div class="stat-label">Total invoiced</div>
+        <div class="stat-value cyan" style="font-size:20px;">${fmt(totalInvoice)}</div>
+        <div class="stat-sub">3 properties · group rate</div>
+      </div>
+      <div class="stat-card green" style="padding:14px;">
+        <div class="stat-label">Paid to date</div>
+        <div class="stat-value green" style="font-size:20px;">${fmt(totalPaid)}</div>
+        <div class="stat-sub">${Math.round(totalPaid/totalInvoice*100)}% of total</div>
+      </div>
+      <div class="stat-card amber" style="padding:14px;">
+        <div class="stat-label">Balance owed</div>
+        <div class="stat-value amber" style="font-size:20px;">${fmt(totalOwed)}</div>
+        <div class="stat-sub">across all 3 properties</div>
+      </div>
+    </div>`;
+
+  const cards = lodging.map(l => {
+    const pct = Math.round(l.paidToDate / l.invoiceTotal * 100);
+    const pd = l.nextPayment && l.nextPayment.pastDue;
+    return `
+      <div class="card">
+        <div class="card-head" style="${pd ? 'border-bottom-color:rgba(239,68,68,.3);' : ''}">
+          <div style="display:flex;align-items:center;gap-10px;">
+            <span style="color:var(--text-secondary);font-size:10px;text-transform:uppercase;letter-spacing:.15em;">${l.city}</span>
+            <span style="color:var(--text);font-size:13px;font-weight:600;margin-left:10px;">${l.name}</span>
+            <span style="color:var(--text-secondary);margin-left:8px;">·</span>
+            <span style="color:var(--text-secondary);margin-left:8px;">${l.dates} · ${l.nights} nights</span>
+            ${l.contact ? `<span style="color:var(--text-muted);margin-left:8px;">· Contact: <span style="color:var(--text-secondary);">${l.contact.name}</span></span>` : ''}
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            ${pd ? '<span class="badge no">PAST DUE</span>' : ''}
+            <span class="badge confirmed">Confirmed</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="grid-3" style="margin-bottom:18px;">
+            <div>
+              <div class="lodge-stat-label">Invoice total</div>
+              <div class="lodge-stat-value">${fmt(l.invoiceTotal)}</div>
+            </div>
+            <div>
+              <div class="lodge-stat-label">Paid to date</div>
+              <div class="lodge-stat-value" style="color:var(--green);">${fmt(l.paidToDate)}</div>
+            </div>
+            <div>
+              <div class="lodge-stat-label">Balance owed</div>
+              <div class="lodge-stat-value" style="color:var(--amber);">${fmt(l.owed)}</div>
+            </div>
+          </div>
+          <div style="margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);margin-bottom:6px;">
+              <span>Payment progress</span><span style="font-weight:600;">${pct}% paid</span>
+            </div>
+            <div class="progress-bar" style="height:8px;">
+              <div class="progress-fill ${pct >= 50 ? 'green' : 'amber'}" style="width:${pct}%;"></div>
+            </div>
+          </div>
+          ${l.nextPayment ? `
+            <div style="padding:10px 14px;background:${pd ? 'rgba(239,68,68,.07)' : 'var(--bg-elevated)'};border:1px solid ${pd ? 'rgba(239,68,68,.3)' : 'var(--border)'};border-radius:6px;font-size:12px;display:flex;align-items:center;gap:8px;">
+              <span style="font-weight:600;color:${pd ? 'var(--red)' : 'var(--amber)'};">${pd ? '⚠ PAST DUE' : '📅 Next payment'}</span>
+              <span style="color:var(--text-secondary);">Due: ${l.nextPayment.due}${l.nextPayment.amount ? ' · ' + fmt(l.nextPayment.amount) : ''}${l.nextPayment.note ? ' · ' + l.nextPayment.note : ''}</span>
+            </div>` : ''}
+          ${l.roomBreakdown ? `
+            <div style="margin-top:16px;">
+              <div style="font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--text-secondary);margin-bottom:8px;">Room type breakdown (from invoice)</div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;">
+                ${l.roomBreakdown.map(r => `
+                  <div style="padding:10px 12px;background:var(--bg-elevated);border-radius:6px;">
+                    <div style="font-weight:600;font-size:13px;">${r.type}</div>
+                    <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">$${r.rate}/pp/night · ${r.nights} nights · ×${r.count}</div>
+                    <div style="font-size:11px;color:var(--cyan);margin-top:2px;font-variant-numeric:tabular-nums;">$${r.total.toLocaleString()} subtotal</div>
+                    <div style="font-size:10px;color:var(--text-muted);margin-top:2px;">${r.note}</div>
+                  </div>`).join("")}
+              </div>
+            </div>` : ''}
+          ${l.cancellationPolicy ? `<div style="margin-top:12px;padding:8px 12px;background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2);border-radius:6px;font-size:11px;color:var(--red);">⚠ ${l.cancellationPolicy}</div>` : ''}
+          ${l.bank ? `<div style="margin-top:10px;font-size:11px;color:var(--text-muted);">💳 ${l.bank}</div>` : ''}
+          ${l.notes ? `<div class="lodge-notes" style="margin-top:10px;">${l.notes}</div>` : ''}
+          <a href="${l.mapsUrl}" target="_blank" class="lodge-link" style="margin-top:14px;">📍 Open in Maps ↗</a>
+        </div>
+      </div>`;
+  }).join("");
+
+  document.getElementById("lodging-grid").innerHTML = summary + cards;
+}
+
+// Transport
+function renderTransport() {
+  document.getElementById("transport-body").innerHTML = transport.map(t => `
+    <tr>
+      <td class="mono" style="color:var(--text-secondary);">${t.day}</td>
+      <td class="mono" style="color:var(--text-secondary);">${t.date}</td>
+      <td>${t.type}</td>
+      <td>${t.from} <span style="color:var(--text-muted);font-size:12px;">→</span> ${t.to}</td>
+      <td style="color:var(--text-secondary);">${t.vehicle}</td>
+      <td style="color:var(--text-secondary);">${t.driver}</td>
+      <td><span class="badge ${t.status}">${t.status}</span></td>
+    </tr>`).join("");
+}
+
+// Contacts
+function renderContacts() {
+  document.getElementById("contacts-grid").innerHTML = contacts.map(c => `
+    <div class="contact-card">
+      <div class="contact-role">${c.role}</div>
+      <div class="contact-name">${c.name}</div>
+      ${c.phone ? `<a href="tel:${c.phone.replace(/\s/g,'')}" class="contact-detail">📞 <span class="mono">${c.phone}</span></a>` : ""}
+      ${c.email ? `<a href="mailto:${c.email}" class="contact-detail">✉ ${c.email}</a>` : ""}
+    </div>
+  `).join("");
+}
+
+// Pipeline
+function renderPipeline() {
+  document.getElementById("pipeline-list").innerHTML = pipeline.map(p => {
+    const target = p.sponsorshipTarget;
+    const pct = target ? Math.round(p.sponsorshipRaised / target.low * 100) : 0;
+    return `
+    <div style="padding:14px;background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.2);border-radius:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <div>
+          <div style="font-weight:600;">${p.name}</div>
+          <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">${p.note}</div>
+        </div>
+        <span class="badge partial">Pipeline</span>
+      </div>
+      ${target ? `
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);margin-bottom:6px;">
+          <span>Sponsorship: ${fmt(p.sponsorshipRaised)} raised of ${fmt(target.low)}–${fmt(target.high)} target</span>
+          <span>${pct}% of low target</span>
+        </div>
+        <div class="progress-bar" style="height:7px;">
+          <div class="progress-fill amber" style="width:${Math.min(pct,100)}%;"></div>
+        </div>` : ''}
+    </div>`;
+  }).join("") || '<div style="color:var(--text-muted);font-size:12px;">No pipeline guests</div>';
+}
+
+// Flights
+function renderFlights() {
+  const booked = flights.filter(f => f.status === "booked").length;
+  const el = document.getElementById("flights-booked-count");
+  if (el) el.textContent = `${booked}/${flights.length} flights confirmed`;
+
+  document.getElementById("flights-body").innerHTML = flights.map(f => {
+    const cls = f.status === "booked" ? "paid" : f.status === "in-progress" ? "partial" : "no";
+    const label = f.status === "booked" ? "Confirmed" : f.status === "in-progress" ? "In progress" : "Not booked";
+    return `<tr>
+      <td style="font-weight:500;">${f.guest}</td>
+      <td style="color:var(--text-secondary);">${f.origin || "—"}</td>
+      <td style="color:var(--text-secondary);">${f.airline || "—"}</td>
+      <td class="mono" style="color:var(--text-secondary);">${f.flightNo || "—"}</td>
+      <td class="mono" style="color:var(--text-secondary);">${f.departure || "—"}</td>
+      <td class="mono" style="color:${f.arrival ? 'var(--cyan)' : 'var(--text-secondary)'};">${f.arrival || "—"}</td>
+      <td><span class="badge ${cls}">${label}</span></td>
+    </tr>`;
+  }).join("");
+}
+
+// Travel Advisories
+function renderAdvisories() {
+  const levelColor = l => l >= 4 ? "red" : l === 3 ? "amber" : "cyan";
+  const levelBg    = l => l >= 4 ? "rgba(239,68,68,.08)" : l === 3 ? "rgba(245,158,11,.08)" : "rgba(34,211,238,.08)";
+  const levelBorder= l => l >= 4 ? "rgba(239,68,68,.25)" : l === 3 ? "rgba(245,158,11,.25)" : "rgba(34,211,238,.25)";
+
+  document.getElementById("advisories-grid").innerHTML = `
+    <div class="card">
+      <div class="card-head">US State Department travel advisories — Kenya + surrounding region</div>
+      <div class="card-body">
+        <div style="padding:10px 14px;background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.25);border-radius:8px;font-size:12px;margin-bottom:16px;">
+          <strong style="color:var(--green);">✓ Trip assessment:</strong> <span style="color:var(--text-secondary);">The Nairobi → Nakuru → Maasai Mara tourist circuit is Kenya's most-traveled route and is well within safe operating parameters. Level 4 countries (Somalia, South Sudan, DRC) do not border the itinerary. Standard precautions apply in Nairobi.</span>
+        </div>
+        <div class="space-y-3">
+          ${travelAdvisories.map(a => `
+            <div style="display:flex;gap:14px;align-items:flex-start;padding:12px;background:${levelBg(a.level)};border:1px solid ${levelBorder(a.level)};border-radius:8px;">
+              <div style="font-size:22px;flex-shrink:0;">${a.flag}</div>
+              <div style="flex:1;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span style="font-weight:600;">${a.country}</span>
+                  <span style="font-size:10px;text-transform:uppercase;letter-spacing:.1em;padding:2px 8px;border-radius:999px;background:${levelBg(a.level)};color:var(--${levelColor(a.level)});border:1px solid ${levelBorder(a.level)};">Level ${a.level} · ${a.label}</span>
+                  <span style="font-size:10px;color:var(--text-muted);">${a.relevance}</span>
+                </div>
+                <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">${a.detail}</div>
+              </div>
+            </div>`).join("")}
+        </div>
+        <div style="margin-top:16px;font-size:11px;color:var(--text-muted);">Source: US State Department travel.state.gov · Check for updates closer to departure · Last reviewed May 2026</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head" style="color:var(--amber);">Health advisories</div>
+      <div class="card-body space-y-3">
+        ${healthAdvisories.map(h => `
+          <div style="padding:14px;background:${h.level==='required'?'rgba(239,68,68,.07)':'rgba(245,158,11,.07)'};border:1px solid ${h.level==='required'?'rgba(239,68,68,.25)':'rgba(245,158,11,.25)'};border-radius:8px;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <span style="font-size:20px;">${h.flag}</span>
+              <span style="font-weight:600;">${h.name}</span>
+              <span style="font-size:10px;padding:2px 8px;border-radius:999px;background:${h.level==='required'?'rgba(239,68,68,.15)':'rgba(245,158,11,.15)'};color:${h.level==='required'?'var(--red)':'var(--amber)'};">${h.status}</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;">${h.detail}</div>
+            <div style="font-size:11px;font-weight:500;color:var(--text);">Action: ${h.action}</div>
+          </div>`).join("")}
+      </div>
+    </div>`;
+}
+
+// Production Crew
+function renderProductionCrew() {
+  const confirmed = productionCrew.filter(p => p.status === "confirmed");
+  const hopeful   = productionCrew.filter(p => p.status === "hopeful");
+  const maybe     = productionCrew.filter(p => p.status === "maybe");
+
+  const row = p => `
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--bg-elevated);border-radius:6px;">
+      <div>
+        <div style="font-weight:500;">${p.name} <span style="font-size:11px;color:var(--text-muted);">${p.role}</span></div>
+        ${p.note ? `<div style="font-size:11px;color:var(--text-secondary);margin-top:1px;">${p.note}</div>` : ""}
+        ${p.roomPartner && p.roomPartner !== "TBD" ? `<div style="font-size:10px;color:var(--text-muted);margin-top:1px;">Shares room w/ ${p.roomPartner}</div>` : ""}
+      </div>
+      <span class="badge ${p.status === "confirmed" ? "paid" : p.status === "hopeful" ? "partial" : "neutral"}">${p.status}</span>
+    </div>`;
+
+  document.getElementById("production-crew-grid").innerHTML = `
+    <div class="grid-3" style="gap:16px;">
+      <div>
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--green);margin-bottom:10px;">Confirmed (${confirmed.length})</div>
+        <div class="space-y-3">${confirmed.map(row).join("")}</div>
+      </div>
+      <div>
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--amber);margin-bottom:10px;">Hopeful (${hopeful.length})</div>
+        <div class="space-y-3">${hopeful.map(row).join("")}</div>
+      </div>
+      <div>
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--text-muted);margin-bottom:10px;">Maybe (${maybe.length})</div>
+        <div class="space-y-3">${maybe.map(row).join("")}</div>
+      </div>
+    </div>`;
+}
+
+// Room Assignments
+function renderRoomAssignments() {
+  const gNames = guests.map(g => g.name);
+  const al = rooms.aaLodge;
+  const committedGuest = al.guestRooms.filter(r => r.status === "committed").length;
+  const committedProd  = al.productionRooms.filter(r => r.status === "confirmed").length;
+  const hopefulProd    = al.productionRooms.filter(r => r.status === "hopeful").length;
+  const maybeProd      = al.productionRooms.filter(r => r.status === "maybe").length;
+  const pipelineRms    = al.pipelineRooms.length;
+  const totalCommitted = committedGuest + committedProd;
+  const totalHopeful   = totalCommitted + hopefulProd + pipelineRms;
+  const totalMax       = totalHopeful + maybeProd;
+  const ghost          = al.contracted.total - totalCommitted;
+  const ghostIfHopeful = al.contracted.total - totalHopeful;
+
+  const statusBadge = s => ({
+    committed: '<span class="badge paid">committed</span>',
+    confirmed: '<span class="badge paid">confirmed</span>',
+    hopeful:   '<span class="badge partial">hopeful</span>',
+    maybe:     '<span class="badge neutral">maybe</span>',
+    pipeline:  '<span class="badge disc">pipeline</span>',
+  }[s] || "");
+
+  document.getElementById("room-assignments").innerHTML = `
+    ${["panafric","merica"].map(key => {
+      const prop = rooms[key];
+      const hotelName = key === "panafric" ? "Sarova Panafric" : "Merica Hotel";
+      return `
+      <div class="card">
+        <div class="card-head">${hotelName} — room assignments</div>
+        <div class="card-body">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--text-secondary);margin-bottom:8px;">Guests — ${prop.roomType}</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-bottom:16px;">
+            ${gNames.map(n => `
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg-elevated);border-radius:6px;">
+                <span style="font-size:13px;">${n}</span>
+                <span class="badge paid">${prop.roomType}</span>
+              </div>`).join("")}
+          </div>
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--text-secondary);margin-bottom:8px;">Production crew</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;">
+            ${prop.productionRooms.map(r => `
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg-elevated);border-radius:6px;">
+                <div>
+                  <div style="font-size:13px;font-weight:500;">${r.occupants}</div>
+                  <div style="font-size:10px;color:var(--text-muted);">${r.type}${r.note ? " · "+r.note : ""}</div>
+                </div>
+                ${statusBadge(r.status)}
+              </div>`).join("")}
+          </div>
+        </div>
+      </div>`;
+    }).join("")}
+    <div class="card">
+      <div class="card-head">AA Lodge — room assignments · Committed vs Ghost</div>
+      <div class="card-body">
+        <div class="grid-4" style="margin-bottom:20px;gap:10px;">
+          <div style="background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.2);border-radius:8px;padding:12px;">
+            <div class="stat-label">Contracted</div>
+            <div style="font-size:22px;font-weight:600;color:var(--cyan);margin-top:6px;">${al.contracted.total}</div>
+            <div style="font-size:10px;color:var(--text-muted);margin-top:2px;">${al.contracted.nr} NR · ${al.contracted.r} refundable</div>
+          </div>
+          <div style="background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.2);border-radius:8px;padding:12px;">
+            <div class="stat-label">Committed</div>
+            <div style="font-size:22px;font-weight:600;color:var(--green);margin-top:6px;">${totalCommitted}</div>
+            <div style="font-size:10px;color:var(--text-muted);margin-top:2px;">${committedGuest} guest · ${committedProd} production</div>
+          </div>
+          <div style="background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.2);border-radius:8px;padding:12px;">
+            <div class="stat-label">If hopeful joins</div>
+            <div style="font-size:22px;font-weight:600;color:var(--amber);margin-top:6px;">${totalHopeful}</div>
+            <div style="font-size:10px;color:var(--text-muted);margin-top:2px;">+${hopefulProd + pipelineRms} rooms added</div>
+          </div>
+          <div style="background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2);border-radius:8px;padding:12px;">
+            <div class="stat-label">Ghost rooms now</div>
+            <div style="font-size:22px;font-weight:600;color:var(--red);margin-top:6px;">${ghost}</div>
+            <div style="font-size:10px;color:var(--text-muted);margin-top:2px;">${ghostIfHopeful} if hopeful fills</div>
+          </div>
+        </div>
+        <div class="grid-2" style="gap:16px;">
+          <div>
+            <div style="font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--text-secondary);margin-bottom:10px;">Guest rooms (${al.guestRooms.length})</div>
+            <div class="space-y-3">
+              ${al.guestRooms.map(r => `
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg-elevated);border-radius:6px;">
+                  <div>
+                    <div style="font-size:13px;font-weight:500;">${r.occupant}</div>
+                    <div style="font-size:10px;color:var(--text-muted);">${r.type}</div>
+                  </div>
+                  ${statusBadge(r.status)}
+                </div>`).join("")}
+            </div>
+          </div>
+          <div>
+            <div style="font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--text-secondary);margin-bottom:10px;">Production rooms</div>
+            <div class="space-y-3">
+              ${al.productionRooms.map(r => `
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg-elevated);border-radius:6px;">
+                  <div>
+                    <div style="font-size:13px;font-weight:500;">${r.occupants}</div>
+                    <div style="font-size:10px;color:var(--text-muted);">${r.type}${r.note ? " · " + r.note : ""}</div>
+                  </div>
+                  ${statusBadge(r.status)}
+                </div>`).join("")}
+              <div style="margin-top:4px;padding-top:8px;border-top:1px solid var(--border);font-size:10px;color:var(--text-secondary);font-style:italic;">Pipeline</div>
+              ${al.pipelineRooms.map(r => `
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg-elevated);border-radius:6px;">
+                  <div>
+                    <div style="font-size:13px;font-weight:500;">${r.occupant}</div>
+                    <div style="font-size:10px;color:var(--text-muted);">${r.type}${r.note ? " · " + r.note : ""}</div>
+                  </div>
+                  ${statusBadge(r.status)}
+                </div>`).join("")}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// Attribution
+function renderAttribution() {
+  const guestMap = {};
+  guests.forEach(g => { guestMap[g.name] = g; });
+
+  document.getElementById("attribution-grid").innerHTML = attribution.map(a => {
+    const ag = a.guests.map(name => guestMap[name]).filter(Boolean);
+    const totalRev  = ag.reduce((s, g) => s + g.tripPrice, 0);
+    const totalPaid = ag.reduce((s, g) => s + g.paid, 0);
+    const totalOwed = ag.reduce((s, g) => s + g.owed, 0);
+    const paidFull  = ag.filter(g => g.status === "paid").length;
+    const pct       = Math.round(totalPaid / totalRev * 100);
+    return `
+      <div class="card">
+        <div class="card-head" style="color:var(--${a.color});">${a.agent} <span style="color:var(--text-muted);font-size:10px;margin-left:6px;">${a.headcount} guest${a.headcount !== 1 ? "s" : ""}</span>${a.note ? `<span style="color:var(--text-muted);font-size:10px;margin-left:6px;">· ${a.note}</span>` : ""}</div>
+        <div class="card-body">
+          <div class="grid-3" style="gap:8px;margin-bottom:16px;">
+            <div style="background:var(--bg-elevated);border-radius:8px;padding:10px;">
+              <div class="stat-label">Revenue</div>
+              <div style="font-size:16px;font-weight:600;color:var(--${a.color});margin-top:6px;font-variant-numeric:tabular-nums;">${fmt(totalRev)}</div>
+            </div>
+            <div style="background:var(--bg-elevated);border-radius:8px;padding:10px;">
+              <div class="stat-label">Collected</div>
+              <div style="font-size:16px;font-weight:600;color:var(--green);margin-top:6px;font-variant-numeric:tabular-nums;">${fmt(totalPaid)}</div>
+            </div>
+            <div style="background:var(--bg-elevated);border-radius:8px;padding:10px;">
+              <div class="stat-label">Owed</div>
+              <div style="font-size:16px;font-weight:600;color:var(--amber);margin-top:6px;font-variant-numeric:tabular-nums;">${fmt(totalOwed)}</div>
+            </div>
+          </div>
+          <div class="space-y-3">
+            ${ag.map(g => `
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--bg-elevated);border-radius:6px;">
+                <div>
+                  <div style="font-weight:500;font-size:13px;">${g.name}${g.blackGeo ? ' <span style="font-size:10px;color:var(--violet);">Blk Geo</span>' : ''}</div>
+                  <div style="font-size:11px;color:var(--text-muted);">${fmt(g.paid)} paid · ${Math.round(g.paid/g.tripPrice*100)}%</div>
+                </div>
+                <span class="badge ${g.status}">${g.status === "paid" ? "Paid" : fmt(g.owed) + " owed"}</span>
+              </div>`).join("")}
+          </div>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);">
+            <span>${paidFull}/${ag.length} paid in full</span><span>${pct}% collected</span>
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+// Pre-Departure Tasks
+function renderPreDeparture() {
+  const sMap = { critical: "no", pending: "partial", done: "paid" };
+  const lMap = { critical: "Action needed", pending: "Pending", done: "Done" };
+  document.getElementById("predeparture-grid").innerHTML = preDepartureTasks.map(cat => `
+    <div class="card">
+      <div class="card-head">
+        <span>${cat.icon} ${cat.category}</span>
+        <span class="badge ${sMap[cat.status]}">${lMap[cat.status]}</span>
+      </div>
+      <div class="card-body space-y-3">
+        ${cat.items.map(item => `
+          <div style="display:flex;gap:12px;align-items:flex-start;padding:10px;background:var(--bg-elevated);border-radius:6px;border-left:3px solid var(--${item.status === 'critical' ? 'red' : item.status === 'done' ? 'green' : 'amber'});">
+            <div style="flex:1;">
+              <div style="font-weight:500;font-size:13px;">${item.task}</div>
+              ${item.note ? `<div style="font-size:11px;color:var(--text-secondary);margin-top:3px;">${item.note}</div>` : ''}
+            </div>
+            <span class="badge ${sMap[item.status]}" style="flex-shrink:0;">${lMap[item.status]}</span>
+          </div>`).join("")}
+      </div>
+    </div>`).join("");
+}
+
+// Experiences
+function renderExperiences() {
+  document.getElementById("exp-table").innerHTML = experiences.map(e => {
+    const cls = e.status === "wired" || e.status === "deposit-paid" || e.status === "included" ? "paid"
+              : e.status === "paid-on-arrival" ? "neutral" : "partial";
+    return `
+    <tr>
+      <td><div>${e.name}</div>${e.note ? `<div style="font-size:10px;color:var(--text-muted);margin-top:2px;">${e.note}</div>` : ''}</td>
+      <td class="mono" style="text-align:right;">$${e.costPerGuest.toFixed(0)}</td>
+      <td style="text-align:right;color:var(--text-secondary);">${e.day}</td>
+      <td><span class="badge ${cls}">${e.status}</span></td>
+    </tr>`;
+  }).join("");
+}
+
+// Budget — cost breakdown table + per-guest coverage
+function renderBudgetCosts() {
+  const expItems = experiences.filter(e => e.status !== "included");
+  const expSubtotal = expItems.reduce((s, e) => s + e.costPerGuest, 0) * guestCount; // 295 × 10 = 2950
+
+  const costTable = [
+    { type: "header",    label: "Lodging — 3 properties" },
+    { type: "item",      name: "Sarova Panafric Hotel",  detail: "Nairobi · 4 nights · 14 rooms · revised invoice needed (orig. quoted 3 nights)", amount: 10200 },
+    { type: "item",      name: "Merica Hotel",           detail: "Nakuru · 3 nights · 14 rooms · revised invoice needed (orig. quoted 4 nights)",  amount: 4791 },
+    { type: "item",      name: "AA Lodge Maasai Mara",   detail: "Mara · 2 nights · rooms + park fees + transport (invoice $35,002 · subject to headcount)", amount: 17302 },
+    { type: "subtotal",  label: "Lodging subtotal (confirmed rooms only)",  amount: 32293 },
+    { type: "header",    label: "Ground Transport + Gas" },
+    { type: "item",      name: "Airport pickup (Day 1)",      detail: "JKIA → Panafric Hotel",                         amount: 200 },
+    { type: "item",      name: "Ground transport (Days 2–6)", detail: "KSH 175,000 ≈ $1,346 · 50% deposit paid",       amount: 1346 },
+    { type: "item",      name: "Gas budget (Days 2–6)",       detail: "Estimated fuel · all vehicles",                  amount: 500 },
+    { type: "subtotal",  label: "Transport subtotal", amount: 2046 },
+    { type: "header",    label: `Experiences (${guestCount} people)` },
+    ...expItems.map(e => ({ type: "item", name: e.name, detail: `Day ${e.day} · $${e.costPerGuest}/person × ${guestCount}`, amount: e.costPerGuest * guestCount })),
+    { type: "subtotal",  label: "Experiences subtotal", amount: expSubtotal },
+    { type: "header",    label: "Production Flights (est.)" },
+    { type: "item",      name: "Pobee",              detail: "Photographer · full coverage",           amount: 1200 },
+    { type: "item",      name: "TBD Videographer",   detail: "Priority hire · full coverage",          amount: 1200 },
+    { type: "item",      name: "Kuya",               detail: "Videographer · full coverage",           amount: 1200 },
+    { type: "item",      name: "Owen + Geo",         detail: "Partial budget contribution · own terms", amount: 1600 },
+    { type: "subtotal",  label: "Prod. flights subtotal (est.)", amount: 5200 },
+    { type: "total",     label: "Total estimated cost (confirmed rooms)", amount: 32293 + 2046 + expSubtotal + 5200 },
+  ];
+
+  document.getElementById("budget-cost-breakdown").innerHTML = `
+    <table>
+      <thead><tr><th>Item</th><th>Detail</th><th style="text-align:right;">Amount</th></tr></thead>
+      <tbody>
+        ${costTable.map(row => {
+          if (row.type === "header")   return `<tr style="background:rgba(34,211,238,.05);"><td colspan="3" style="color:var(--cyan);font-size:10px;text-transform:uppercase;letter-spacing:.15em;font-weight:600;">${row.label}</td></tr>`;
+          if (row.type === "subtotal") return `<tr style="background:rgba(31,41,55,.5);"><td colspan="2" style="font-size:11px;color:var(--text-secondary);font-style:italic;">${row.label}</td><td class="mono" style="text-align:right;font-weight:600;color:var(--amber);">${fmt(row.amount)}</td></tr>`;
+          if (row.type === "total")    return `<tr style="background:rgba(239,68,68,.07);border-top:2px solid rgba(239,68,68,.3);"><td colspan="2" style="font-weight:600;font-size:13px;">${row.label}</td><td class="mono" style="text-align:right;font-size:15px;font-weight:600;color:var(--red);">${fmt(row.amount)}</td></tr>`;
+          return `<tr><td style="font-weight:500;">${row.name}</td><td style="font-size:11px;color:var(--text-muted);">${row.detail}</td><td class="mono" style="text-align:right;${row.amount === 0 ? 'color:var(--text-muted);' : ''}">${row.amount === 0 ? 'TBD' : fmt(row.amount)}</td></tr>`;
+        }).join("")}
+      </tbody>
+    </table>`;
+
+  // Per-guest coverage
+  const perGuestLodging = [
+    { name: "Sarova Panafric Hotel",  nights: "4 nights",  meal: "Bed & Breakfast",      location: "Nairobi",      perPerson: 760,  note: "$190/nt Single Deluxe · Aug 1, 2, 3 & 9" },
+    { name: "Merica Hotel",           nights: "3 nights",  meal: "Half board",            location: "Nakuru",       perPerson: 342,  note: "$114/nt Deluxe single · Aug 4–6" },
+    { name: "AA Lodge Maasai Mara",   nights: "2 nights",  meal: "Full board + game drives + park fees", location: "Maasai Mara", perPerson: 900, note: "Single room $500 · plus ~$400 park fees/person · couple shares 1 single room ($250/person room)" },
+  ];
+  const transportPerPerson = Math.round(1546 / guestCount);
+  const totalLodgingPP   = perGuestLodging.reduce((s, l) => s + l.perPerson, 0);
+  const totalExpPP        = expItems.reduce((s, e) => s + e.costPerGuest, 0);
+  const totalCostPP       = totalLodgingPP + transportPerPerson + totalExpPP;
+  const avgTripPrice      = Math.round(guests.reduce((s, g) => s + g.tripPrice, 0) / guestCount);
+  const grossMarginPP     = avgTripPrice - totalCostPP;
+
+  document.getElementById("budget-per-guest").innerHTML = `
+    <div class="grid-2" style="gap:20px;align-items:start;">
+      <div>
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--text-secondary);margin-bottom:12px;">Every guest's trip includes</div>
+        <div class="space-y-3">
+          ${perGuestLodging.map(l => `
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:10px 12px;background:var(--bg-elevated);border-radius:6px;">
+              <div>
+                <div style="font-weight:500;">${l.name}</div>
+                <div style="font-size:11px;color:var(--text-muted);">${l.location} · ${l.nights} · ${l.meal} · ${l.note}</div>
+              </div>
+              <span style="color:var(--cyan);font-weight:600;font-variant-numeric:tabular-nums;flex-shrink:0;margin-left:12px;">${fmt(l.perPerson)}</span>
+            </div>`).join("")}
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:10px 12px;background:var(--bg-elevated);border-radius:6px;">
+            <div>
+              <div style="font-weight:500;">Ground transport (all 9 days)</div>
+              <div style="font-size:11px;color:var(--text-muted);">Airport pickups + inter-city transfers + game drives</div>
+            </div>
+            <span style="color:var(--cyan);font-weight:600;font-variant-numeric:tabular-nums;flex-shrink:0;margin-left:12px;">${fmt(transportPerPerson)}</span>
+          </div>
+          ${expItems.map(e => `
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:10px 12px;background:var(--bg-elevated);border-radius:6px;">
+              <div>
+                <div style="font-weight:500;">${e.name}</div>
+                <div style="font-size:11px;color:var(--text-muted);">Day ${e.day}${e.note ? ' · ' + e.note : ''}</div>
+              </div>
+              <span style="color:var(--cyan);font-weight:600;font-variant-numeric:tabular-nums;flex-shrink:0;margin-left:12px;">${fmt(e.costPerGuest)}</span>
+            </div>`).join("")}
+          <div style="padding:9px 12px;background:rgba(16,185,129,.05);border-radius:6px;font-size:12px;color:var(--text-secondary);">
+            ✓ Maasai Mara sunrise + sunset game drives — included in AA Lodge rate
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--text-secondary);margin-bottom:12px;">BKTO cost to deliver vs. what guests pay</div>
+        <div class="space-y-3">
+          <div style="padding:14px;background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2);border-radius:8px;">
+            <div style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--text-secondary);margin-bottom:10px;">Cost to deliver — per person</div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:13px;"><span style="color:var(--text-secondary);">Lodging</span><span style="font-weight:600;font-variant-numeric:tabular-nums;">${fmt(totalLodgingPP)}</span></div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:13px;"><span style="color:var(--text-secondary);">Transport</span><span style="font-weight:600;font-variant-numeric:tabular-nums;">${fmt(transportPerPerson)}</span></div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px;"><span style="color:var(--text-secondary);">Experiences</span><span style="font-weight:600;font-variant-numeric:tabular-nums;">${fmt(totalExpPP)}</span></div>
+            <div style="border-top:1px solid rgba(239,68,68,.25);padding-top:10px;display:flex;justify-content:space-between;">
+              <span style="font-weight:600;">Cost to deliver / person</span>
+              <span style="color:var(--red);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;">${fmt(totalCostPP)}</span>
+            </div>
+          </div>
+          <div style="padding:14px;background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.2);border-radius:8px;">
+            <div style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--text-secondary);margin-bottom:10px;">Margin — per person</div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:13px;"><span style="color:var(--text-secondary);">Avg trip price (÷11 guests)</span><span style="font-weight:600;color:var(--cyan);font-variant-numeric:tabular-nums;">${fmt(avgTripPrice)}</span></div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px;"><span style="color:var(--text-secondary);">Cost to deliver</span><span style="font-weight:600;color:var(--red);font-variant-numeric:tabular-nums;">${fmt(totalCostPP)}</span></div>
+            <div style="border-top:1px solid rgba(34,211,238,.25);padding-top:10px;display:flex;justify-content:space-between;">
+              <span style="font-weight:600;">Gross margin / person</span>
+              <span style="color:var(--${grossMarginPP >= 0 ? 'green' : 'red'});font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;">${grossMarginPP >= 0 ? '+' : ''}${fmt(grossMarginPP)}</span>
+            </div>
+          </div>
+          <div style="padding:10px 14px;background:var(--bg-elevated);border-radius:6px;font-size:11px;color:var(--text-muted);line-height:1.7;">
+            ⚠ This gross margin is before production overhead — production crew rooms in the hotel invoices + production flights (~$5.2k) come out of this. Full P&L is on the <strong style="color:var(--cyan);">Profit tab</strong>. Note: the couple (La Tijera + Andromeda) share 1 room but are charged for 2 people on experiences — $3,000/person.
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// Profit & P&L
+function renderProfit() {
+  const totalRevenue    = guests.reduce((s, g) => s + g.tripPrice, 0);  // 38200
+  const heldDeposits    = 500;  // Robert McCorke $500 kept · Kevion refunded
+  const totalRevIfAllPay = totalRevenue + heldDeposits;                 // 38700
+  const currentCollected = guests.reduce((s, g) => s + g.paid, 0);
+  const outstanding      = guests.reduce((s, g) => s + g.owed, 0);
+
+  const lodgingTotal      = lodging.reduce((s, l) => s + (l.confirmedCost || l.invoiceTotal), 0); // confirmed rooms only
+  const transportCost     = 2046;  // Day 1 $200 + Days 2–6 $1,346 + Gas $500
+  const expCostPerGuest   = experiences
+    .filter(e => e.status !== "included")
+    .reduce((s, e) => s + e.costPerGuest, 0); // Sheldrick $100 + Giraffe $50 + cookout $45 + LUV $100 = $295
+  const experiencesCost   = expCostPerGuest * guestCount; // 295 × 10 = 2950
+  const prodFlightsBudget = 5200;  // Pobee $1,200 + TBD Videographer $1,200 + Kuya $1,200 + Owen $800 + Geo $800
+  const emergencyFund     = 150;   // per person — held by BKTO post-trip
+  const emergencyFundTotal = emergencyFund * guestCount; // 150 × 10 = 1500
+  const totalCosts        = lodgingTotal + transportCost + experiencesCost + prodFlightsBudget;
+  const currentPL         = totalRevIfAllPay - totalCosts;  // P&L if ALL current guests pay in full (excl. emg fund)
+  const cashPositionNow   = (currentCollected + heldDeposits) - totalCosts;  // actual cash vs costs
+
+  const avgTicket       = 4350;
+  const addlNeeded      = Math.ceil(Math.max(0, -currentPL) / avgTicket);
+  const breakEvenGuests = guests.length + addlNeeded;
+
+  const committedRooms = rooms.aaLodge.guestRooms.filter(r => r.status === "committed").length
+                       + rooms.aaLodge.productionRooms.filter(r => r.status === "confirmed").length;
+  const ghostRooms = rooms.aaLodge.contracted.total - committedRooms;
+
+  const prodFlights = [
+    { name: "Pobee",             role: "Photographer",       budget: 1200, status: "confirmed",  priority: "high",   note: "Full coverage — confirmed production" },
+    { name: "TBD Videographer",  role: "Videographer",       budget: 1200, status: "TBD",        priority: "high",   note: "1 videographer needed · full coverage" },
+    { name: "Kuya",              role: "Videographer",       budget: 1200, status: "TBD",        priority: "high",   note: "Full coverage — production budget" },
+    { name: "Owen",              role: "Trip Lead",          budget: 800,  status: "own-terms",  priority: "low",    note: "Partial budget contribution — own terms" },
+    { name: "Geo (Brandon Joseph)", role: "Content / Blk Geo", budget: 800,  status: "own-terms",  priority: "low",    note: "Partial budget contribution — own terms" },
+    { name: "Akil",              role: "Content (guest)",    budget: 0,    status: "own",        priority: "none",   note: "Confirmed guest — books own flight" },
+    { name: "Mel (Melanie O.)",  role: "Travel Coordinator", budget: 0,    status: "in-country", priority: "none",   note: "Already in Kenya — no flight needed" },
+    { name: "Jordan",            role: "TBD",                budget: 0,    status: "in-country", priority: "none",   note: "Already in Kenya — no flight needed" },
+  ];
+
+  const plus10guests = guests.length + 10;
+  const scenarios = [guests.length, plus10guests].concat([12, 14, 16, 18, 20].filter(n => n !== guests.length && n !== plus10guests)).sort((a,b)=>a-b).map(n => {
+    const addl = Math.max(0, n - guests.length);
+    const rev  = totalRevIfAllPay + addl * avgTicket;
+    return { guests: n, revenue: rev, pl: rev - totalCosts, isCurrent: n === guests.length, isPlus10: n === plus10guests };
+  });
+
+  // Top stats
+  document.getElementById("profit-stats").innerHTML = `
+    <div class="stat-card cyan">
+      <div class="stat-label">Revenue · all ${guests.length} guests pay</div>
+      <div class="stat-value cyan">${fmt(totalRevIfAllPay)}</div>
+      <div class="stat-sub">${fmt(totalRevenue)} guests + ${fmt(heldDeposits)} Rob deposit held</div>
+    </div>
+    <div class="stat-card red">
+      <div class="stat-label">Total costs (est.)</div>
+      <div class="stat-value red">${fmt(totalCosts)}</div>
+      <div class="stat-sub">Lodging · transport + gas · exp · prod flights</div>
+    </div>
+    <div class="stat-card ${currentPL >= 0 ? 'green' : 'red'}">
+      <div class="stat-label">P&L · current ${guests.length} guests (if all pay)</div>
+      <div class="stat-value ${currentPL >= 0 ? 'green' : 'red'}" style="font-size:17px;">${currentPL >= 0 ? '+' : ''}${fmt(currentPL)}</div>
+      <div class="stat-sub">${addlNeeded} more guests needed to break even</div>
+    </div>
+    <div class="stat-card violet">
+      <div class="stat-label">+10 more guests P&L</div>
+      <div class="stat-value violet" style="font-size:17px;">${fmt(totalRevIfAllPay + 10*avgTicket - totalCosts)}</div>
+      <div class="stat-sub">At ${fmt(avgTicket)} avg · ${guests.length + 10} total guests</div>
+    </div>`;
+
+  // Revenue breakdown
+  document.getElementById("profit-revenue").innerHTML = `
+    <div class="space-y-3">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--bg-elevated);border-radius:6px;">
+        <div><div style="font-weight:500;">${guestCount} confirmed guests (11 people)</div><div style="font-size:11px;color:var(--text-muted);">10 bookings · La Tijera + Andromeda = 2 guests</div></div>
+        <span style="color:var(--cyan);font-weight:600;font-variant-numeric:tabular-nums;">${fmt(totalRevenue)}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--bg-elevated);border-radius:6px;">
+        <div><div style="font-weight:500;">Held deposit</div><div style="font-size:11px;color:var(--text-muted);">Robert McCorke $500 kept · Kevion Williams refund in process</div></div>
+        <span style="color:var(--green);font-weight:600;font-variant-numeric:tabular-nums;">+${fmt(heldDeposits)}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.2);border-radius:6px;">
+        <div style="font-weight:600;">Total expected revenue</div>
+        <span style="color:var(--cyan);font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;">${fmt(totalRevIfAllPay)}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:rgba(16,185,129,.05);border-radius:6px;">
+        <span style="color:var(--text-secondary);">Collected to date</span>
+        <span style="color:var(--green);font-weight:600;font-variant-numeric:tabular-nums;">${fmt(currentCollected)}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:rgba(245,158,11,.05);border-radius:6px;">
+        <span style="color:var(--text-secondary);">Still outstanding</span>
+        <span style="color:var(--amber);font-weight:600;font-variant-numeric:tabular-nums;">${fmt(outstanding)}</span>
+      </div>
+    </div>`;
+
+  // Cost breakdown
+  const costLines = [
+    { label: "Sarova Panafric Hotel",      value: 7650,             note: "Nairobi · 3 nights · 14 confirmed rooms" },
+    { label: "Merica Hotel",               value: 6388,             note: "Nakuru · 4 nights · 14 confirmed rooms" },
+    { label: "AA Lodge Maasai Mara",       value: 17900,            note: "Mara · rooms + park fees + transport · subject to final headcount" },
+    { label: "Ground transport + gas",      value: transportCost,    note: "Day 1 pickup ($200) + Days 2–6 KSH 175k ($1,346) + gas ($500)" },
+    { label: "Experiences (out-of-pocket)",value: experiencesCost,  note: `$${expCostPerGuest}/guest × ${guestCount} people · excl. Mara fee (in AA Lodge)` },
+    { label: "Production flights (est.)",  value: prodFlightsBudget, note: "Pobee $1,200 + TBD Videographer $1,200 + Kuya $1,200 + Owen $800 + Geo $800" },
+  ];
+  document.getElementById("profit-costs").innerHTML = `
+    <div class="space-y-3">
+      ${costLines.map(c => `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:10px 12px;background:var(--bg-elevated);border-radius:6px;">
+          <div><div style="font-weight:500;">${c.label}</div><div style="font-size:11px;color:var(--text-muted);">${c.note}</div></div>
+          <span style="color:var(--red);font-weight:600;font-variant-numeric:tabular-nums;">${fmt(c.value)}</span>
+        </div>`).join("")}
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2);border-radius:6px;">
+        <div style="font-weight:600;">Total estimated cost</div>
+        <span style="color:var(--red);font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;">${fmt(totalCosts)}</span>
+      </div>
+    </div>`;
+
+  // Production flights table
+  document.getElementById("profit-flights").innerHTML = `
+    <div style="overflow-x:auto;">
+      <table>
+        <thead><tr>
+          <th>Name</th><th>Role</th><th>Budget</th><th>Status</th><th>Notes</th>
+        </tr></thead>
+        <tbody>
+          ${prodFlights.map(p => {
+            const sCls  = p.status === "in-country" ? "paid"
+                        : p.status === "own-terms"  ? "partial"
+                        : p.status === "own"        ? "neutral" : "no";
+            const sLbl  = p.status === "in-country" ? "In Kenya"
+                        : p.status === "own-terms"  ? "Own terms"
+                        : p.status === "own"        ? "Own" : "TBD";
+            const budgetStr = p.budget > 0 ? fmt(p.budget)
+                            : p.budget === 0 ? "—" : "TBD";
+            const budgetColor = p.budget > 0 ? "var(--cyan)" : "var(--text-muted)";
+            return `<tr>
+              <td style="font-weight:500;">${p.name}</td>
+              <td style="color:var(--text-secondary);">${p.role}</td>
+              <td class="mono" style="font-weight:600;color:${budgetColor};">${budgetStr}</td>
+              <td><span class="badge ${sCls}">${sLbl}</span></td>
+              <td style="font-size:11px;color:var(--text-muted);">${p.note}</td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:14px;padding:10px 14px;background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.2);border-radius:6px;display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+      <div><span style="color:var(--text-secondary);">Priority — full budget coverage:</span> <strong>Pobee · Videographer TBD</strong></div>
+      <span style="color:var(--violet);font-weight:600;font-variant-numeric:tabular-nums;">~${fmt(prodFlightsBudget)} est.</span>
+    </div>`;
+
+  // Ghost guest upside
+  const ghostLow = ghostRooms * 4200;
+  const ghostAvg = ghostRooms * avgTicket;
+  const ghostHigh= ghostRooms * 4500;
+  document.getElementById("profit-ghost").innerHTML = `
+    <div class="space-y-3">
+      <div style="padding:12px;background:rgba(34,211,238,.05);border:1px solid rgba(34,211,238,.15);border-radius:8px;">
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--text-secondary);margin-bottom:8px;">AA Lodge room status</div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:13px;"><span>Total contracted</span><span style="font-weight:600;">${rooms.aaLodge.contracted.total}</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:13px;"><span>Currently committed</span><span style="color:var(--green);font-weight:600;">${committedRooms}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;"><span>Ghost rooms (paid regardless)</span><span style="color:var(--red);font-weight:600;">${ghostRooms}</span></div>
+      </div>
+      <div style="padding:12px;background:var(--bg-elevated);border-radius:8px;">
+        <div style="font-size:11px;color:var(--text-secondary);margin-bottom:10px;">If ${ghostRooms} ghost rooms fill with paying guests at $4,200–$4,500:</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+          <div style="text-align:center;padding:10px;background:rgba(16,185,129,.06);border-radius:6px;">
+            <div style="font-size:10px;color:var(--text-secondary);margin-bottom:4px;">At $4,200</div>
+            <div style="font-size:17px;font-weight:600;color:var(--green);">${fmt(ghostLow)}</div>
+          </div>
+          <div style="text-align:center;padding:10px;background:rgba(34,211,238,.06);border-radius:6px;">
+            <div style="font-size:10px;color:var(--text-secondary);margin-bottom:4px;">At $4,350 avg</div>
+            <div style="font-size:17px;font-weight:600;color:var(--cyan);">${fmt(ghostAvg)}</div>
+          </div>
+          <div style="text-align:center;padding:10px;background:rgba(139,92,246,.06);border-radius:6px;">
+            <div style="font-size:10px;color:var(--text-secondary);margin-bottom:4px;">At $4,500</div>
+            <div style="font-size:17px;font-weight:600;color:var(--violet);">${fmt(ghostHigh)}</div>
+          </div>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:var(--text-muted);">These rooms are already contracted + paid (non-refundable). Every guest that fills one = pure additional revenue.</div>
+      </div>
+    </div>`;
+
+  // Scenario analysis
+  document.getElementById("profit-scenarios").innerHTML = `
+    <div class="space-y-3">
+      ${scenarios.map(s => {
+        const isGoal    = s.guests === 20;
+        const isCurrent = s.isCurrent;
+        const isPlus10  = s.isPlus10;
+        const plColor   = s.pl >= 0 ? "green" : "red";
+        const barPct    = Math.min(100, Math.round(s.revenue / totalCosts * 100));
+        const labelColor = isCurrent ? "cyan" : isPlus10 ? "violet" : isGoal ? "green" : "text-secondary";
+        const bg = isPlus10 ? 'rgba(139,92,246,.06)' : isGoal ? 'rgba(16,185,129,.06)' : 'var(--bg-elevated)';
+        const bdr = isPlus10 ? 'rgba(139,92,246,.2)' : isGoal ? 'rgba(16,185,129,.2)' : 'var(--border)';
+        return `
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:${bg};border:1px solid ${bdr};border-radius:6px;">
+            <div style="flex-shrink:0;width:30px;text-align:center;">
+              <div style="font-size:17px;font-weight:600;color:var(--${labelColor});">${s.guests}</div>
+              <div style="font-size:9px;color:var(--text-muted);">guests</div>
+            </div>
+            <div style="flex:1;">
+              <div class="progress-bar" style="height:6px;">
+                <div class="progress-fill ${s.pl >= 0 ? 'green' : 'amber'}" style="width:${barPct}%;"></div>
+              </div>
+              <div style="font-size:10px;color:var(--text-muted);margin-top:3px;">${fmt(s.revenue)} revenue · ${barPct}% of costs covered</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;min-width:90px;">
+              <div style="font-weight:600;color:var(--${plColor});font-variant-numeric:tabular-nums;">${s.pl >= 0 ? '+' : ''}${fmt(s.pl)}</div>
+              ${isCurrent ? '<div style="font-size:9px;color:var(--cyan);">← now</div>' : ''}
+              ${isPlus10  ? '<div style="font-size:9px;color:var(--violet);">← +10 more</div>' : ''}
+              ${isGoal    ? '<div style="font-size:9px;color:var(--green);">← goal</div>' : ''}
+            </div>
+          </div>`;
+      }).join("")}
+      <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Additional guests at ${fmt(avgTicket)} avg · Mel + Jordan already in Kenya, no flight cost</div>
+    </div>`;
+
+  // Per-guest P&L
+  const costPerPerson = totalCosts / guestCount;
+  const guestPLRows = guests.map(g => {
+    const persons    = g.couple ? 2 : 1;
+    const revenue    = g.tripPrice;
+    const costShare  = Math.round(costPerPerson * persons);
+    const emgShare   = emergencyFund * persons;
+    const opNet      = revenue - costShare;           // operational P&L
+    const netAfterEmg = revenue - costShare - emgShare; // after emergency reserve
+    return { ...g, persons, revenue, costShare, emgShare, opNet, netAfterEmg };
+  });
+  const totalEmgFund = emergencyFundTotal;
+  const totalOpNet   = guestPLRows.reduce((s, r) => s + r.opNet, 0) + heldDeposits;
+  const totalNetAfterEmg = totalOpNet - totalEmgFund;
+
+  document.getElementById("profit-per-guest").innerHTML = `
+    <div style="margin-bottom:14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+      <div style="padding:12px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);border-radius:8px;">
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--amber);margin-bottom:4px;">Emergency fund total</div>
+        <div style="font-size:20px;font-weight:700;color:var(--amber);">${fmt(totalEmgFund)}</div>
+        <div style="font-size:11px;color:var(--text-muted);">$150 × ${guestCount} guests · BKTO keeps post-trip</div>
+      </div>
+      <div style="padding:12px;background:${totalOpNet >= 0 ? 'rgba(16,185,129,.07)' : 'rgba(239,68,68,.07)'};border:1px solid ${totalOpNet >= 0 ? 'rgba(16,185,129,.2)' : 'rgba(239,68,68,.2)'};border-radius:8px;">
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--${totalOpNet >= 0 ? 'green' : 'red'});margin-bottom:4px;">Operational P&L (if all pay)</div>
+        <div style="font-size:20px;font-weight:700;color:var(--${totalOpNet >= 0 ? 'green' : 'red'});">${totalOpNet >= 0 ? '+' : ''}${fmt(totalOpNet)}</div>
+        <div style="font-size:11px;color:var(--text-muted);">Revenue - costs · incl. $500 Rob deposit</div>
+      </div>
+      <div style="padding:12px;background:${totalNetAfterEmg >= 0 ? 'rgba(16,185,129,.07)' : 'rgba(239,68,68,.07)'};border:1px solid ${totalNetAfterEmg >= 0 ? 'rgba(16,185,129,.2)' : 'rgba(239,68,68,.2)'};border-radius:8px;">
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--${totalNetAfterEmg >= 0 ? 'green' : 'red'});margin-bottom:4px;">After emg. fund reserved</div>
+        <div style="font-size:20px;font-weight:700;color:var(--${totalNetAfterEmg >= 0 ? 'green' : 'red'});">${totalNetAfterEmg >= 0 ? '+' : ''}${fmt(totalNetAfterEmg)}</div>
+        <div style="font-size:11px;color:var(--text-muted);">P&L after $150/guest set aside</div>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Guest</th>
+            <th style="text-align:right;">Trip price</th>
+            <th style="text-align:right;">Cost share</th>
+            <th style="text-align:right;">Emg. fund</th>
+            <th style="text-align:right;">Op. P&L</th>
+            <th style="text-align:right;">After reserve</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${guestPLRows.map(r => {
+            const opColor  = r.opNet >= 0 ? 'var(--green)' : 'var(--red)';
+            const netColor = r.netAfterEmg >= 0 ? 'var(--green)' : 'var(--red)';
+            return `<tr>
+              <td>
+                <div style="font-weight:500;">${r.name}</div>
+                ${r.couple ? `<div style="font-size:10px;color:var(--text-muted);">${fmt(r.pricePerPerson)}/person · 2 people</div>` : ''}
+                <div style="font-size:10px;color:var(--text-muted);">${r.status === 'paid' ? '✓ paid in full' : fmt(r.owed) + ' still owed'}</div>
+              </td>
+              <td class="mono" style="text-align:right;color:var(--cyan);font-weight:500;">${fmt(r.revenue)}</td>
+              <td class="mono" style="text-align:right;color:var(--text-secondary);">${fmt(r.costShare)}</td>
+              <td class="mono" style="text-align:right;color:var(--amber);">${fmt(r.emgShare)}</td>
+              <td class="mono" style="text-align:right;font-weight:600;color:${opColor};">${r.opNet >= 0 ? '+' : ''}${fmt(r.opNet)}</td>
+              <td class="mono" style="text-align:right;font-weight:600;color:${netColor};">${r.netAfterEmg >= 0 ? '+' : ''}${fmt(r.netAfterEmg)}</td>
+            </tr>`;
+          }).join("")}
+          <tr style="background:rgba(31,41,55,.5);border-top:2px solid rgba(34,211,238,.2);">
+            <td style="font-weight:600;">Total (10 bookings · 11 people)</td>
+            <td class="mono" style="text-align:right;font-weight:600;color:var(--cyan);">${fmt(totalRevenue)}</td>
+            <td class="mono" style="text-align:right;color:var(--text-secondary);">${fmt(Math.round(costPerPerson * guestCount))}</td>
+            <td class="mono" style="text-align:right;color:var(--amber);">${fmt(totalEmgFund)}</td>
+            <td class="mono" style="text-align:right;font-weight:600;color:${(totalOpNet-heldDeposits) >= 0 ? 'var(--green)' : 'var(--red)'};">${(totalOpNet-heldDeposits) >= 0 ? '+' : ''}${fmt(totalOpNet-heldDeposits)}</td>
+            <td class="mono" style="text-align:right;font-weight:600;color:${(totalNetAfterEmg-heldDeposits) >= 0 ? 'var(--green)' : 'var(--red)'};">${(totalNetAfterEmg-heldDeposits) >= 0 ? '+' : ''}${fmt(totalNetAfterEmg-heldDeposits)}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:10px;font-size:11px;color:var(--text-muted);">
+      Cost share = total confirmed costs (${fmt(totalCosts)}) ÷ ${guestCount} people = ${fmt(Math.round(costPerPerson))}/person · Emergency fund held by BKTO post-trip · Rob's $500 deposit (+${fmt(heldDeposits)}) counted separately above
+    </div>`;
+}
+
+// ─── INCLUSIONS ──────────────────────────────────────────────────────
+function renderInclusions() {
+  const included = [
+    { icon: "🛏", label: "Lodging across all regions", detail: "Sarova Panafric (Nairobi) · Merica Hotel (Nakuru) · AA Lodge (Maasai Mara)" },
+    { icon: "🍳", label: "Daily breakfast", detail: "All 9 days at each property" },
+    { icon: "🍽", label: "Six hosted group dinners", detail: "Opening Intentions dinner · Nakuru group dinner · Mara bonfire dinner under the sky · camp cookout · final group dinner + more" },
+    { icon: "🚗", label: "Ground transportation throughout the journey", detail: "JKIA airport pickups · inter-city transfers · game drives · JKIA dropoff" },
+    { icon: "🐘", label: "All curated excursions in the itinerary", detail: "Sheldrick Wildlife Trust · Giraffe Centre · Maasai Market · Nakuru game drive · Ascend Education Ecosystem day · Sunrise + sunset Mara safaris" },
+    { icon: "🤝", label: "LUV Movement community programming", detail: "Giotto community day — food and livestock support. Ascend Education Ecosystem school visit." },
+    { icon: "🦁", label: "Witness The Great Migration", detail: "AA Lodge Maasai Mara · Aug 7–8 · sunrise and sunset game drives included" },
+  ];
+  const notIncluded = [
+    { icon: "✈", label: "International flights to and from Kenya", detail: "Book your own flights to JKIA (Nairobi). Target arrival: Aug 1 by 2:00 PM EAT." },
+    { icon: "🍷", label: "Alcoholic beverages", detail: "Not covered by the trip — personal expense at properties and restaurants." },
+    { icon: "📋", label: "Visa / Kenya eTA", detail: "US citizens: apply at etakenya.go.ke · 3–5 business days · ~$35 fee." },
+    { icon: "💉", label: "Yellow Fever Card", detail: "Required documentation. Must be vaccinated and carry your International Certificate." },
+    { icon: "🛍", label: "Personal purchases and souvenirs", detail: "Maasai Market, Day 9 last-minute shopping, and any personal items." },
+  ];
+
+  const tripTiers = [
+    { name: "Private Room", price: "$4,400", tagline: "Designed for travelers who value personal space throughout the journey.", included: true },
+  ];
+
+  const partnerNote = `
+    <div style="padding:16px 20px;background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.2);border-radius:10px;margin-bottom:4px;">
+      <div style="font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--violet);margin-bottom:8px;">Partnership</div>
+      <div style="font-weight:600;font-size:14px;margin-bottom:6px;">J6A x LOVMVMNT · Kenya 2026</div>
+      <div style="font-size:12px;color:var(--text-secondary);line-height:1.7;">This journey is hosted in partnership with <strong style="color:var(--text);">LUV Movement</strong>, whose ongoing work supports local schools, families, and youth initiatives across Kenya. Our presence contributes to the communities we visit — thoughtfully and responsibly.</div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:8px;font-style:italic;">Designed for intentional travelers. Designed to be felt.</div>
+    </div>`;
+
+  const paymentNote = `
+    <div class="card">
+      <div class="card-head" style="color:var(--amber);">Access & Payment</div>
+      <div class="card-body space-y-3">
+        <div style="padding:10px 14px;background:var(--bg-elevated);border-radius:6px;font-size:13px;">
+          <div style="font-weight:500;margin-bottom:4px;">Trip price</div>
+          <div style="font-size:20px;font-weight:700;color:var(--cyan);">$4,400 <span style="font-size:12px;font-weight:400;color:var(--text-secondary);">per guest · private room</span></div>
+        </div>
+        <div style="padding:10px 14px;background:var(--bg-elevated);border-radius:6px;font-size:12px;color:var(--text-secondary);line-height:1.7;">
+          <div style="color:var(--text);font-weight:500;margin-bottom:4px;">How payment works</div>
+          <div>• A deposit is required upon acceptance to secure your place.</div>
+          <div>• The remaining balance is due prior to departure.</div>
+          <div>• Flexible payment plans are available following approval.</div>
+        </div>
+        <div style="padding:10px 14px;background:rgba(34,211,238,.05);border:1px solid rgba(34,211,238,.15);border-radius:6px;font-size:11px;color:var(--text-secondary);">
+          Hosted in small, curated groups. Designed for intentional travelers. The Maasai Mara accommodation is paired thoughtfully for comfort, connection, and proximity to the land.
+        </div>
+      </div>
+    </div>`;
+
+  document.getElementById("inclusions-content").innerHTML = `
+    ${partnerNote}
+    <div class="grid-2" style="gap:16px;">
+      <div class="card">
+        <div class="card-head" style="color:var(--green);">✓ What's included</div>
+        <div class="card-body space-y-3">
+          ${included.map(i => `
+            <div style="display:flex;gap:12px;align-items:flex-start;padding:10px 12px;background:rgba(16,185,129,.04);border:1px solid rgba(16,185,129,.15);border-radius:6px;">
+              <span style="font-size:18px;flex-shrink:0;">${i.icon}</span>
+              <div>
+                <div style="font-weight:500;font-size:13px;">${i.label}</div>
+                <div style="font-size:11px;color:var(--text-secondary);margin-top:3px;">${i.detail}</div>
+              </div>
+            </div>`).join("")}
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-head" style="color:var(--red);">✗ Not included</div>
+          <div class="card-body space-y-3">
+            ${notIncluded.map(i => `
+              <div style="display:flex;gap:12px;align-items:flex-start;padding:10px 12px;background:rgba(239,68,68,.04);border:1px solid rgba(239,68,68,.12);border-radius:6px;">
+                <span style="font-size:18px;flex-shrink:0;">${i.icon}</span>
+                <div>
+                  <div style="font-weight:500;font-size:13px;">${i.label}</div>
+                  <div style="font-size:11px;color:var(--text-secondary);margin-top:3px;">${i.detail}</div>
+                </div>
+              </div>`).join("")}
+          </div>
+        </div>
+        ${paymentNote}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head" style="color:var(--violet);">Community partnerships</div>
+      <div class="card-body">
+        <div class="grid-2" style="gap:12px;">
+          <div style="padding:14px;background:var(--bg-elevated);border-radius:8px;">
+            <div style="font-weight:600;margin-bottom:6px;">LUV Movement</div>
+            <div style="font-size:12px;color:var(--text-secondary);line-height:1.7;">Livestock and food support in the Giotto community. Ongoing work supporting local schools, families, and youth initiatives across Kenya. Integrated into Day 5 of the itinerary.</div>
+            <span class="badge paid" style="margin-top:8px;display:inline-block;">Day 5</span>
+          </div>
+          <div style="padding:14px;background:var(--bg-elevated);border-radius:8px;">
+            <div style="font-weight:600;margin-bottom:6px;">Ascend Education Ecosystem</div>
+            <div style="font-size:12px;color:var(--text-secondary);line-height:1.7;">Morning preparing shared resources with students — shaped by play, creativity, and a shared nature walk. "The Handoff": a small group of Ascend students continue to The Maasai Mara with the group for The Great Migration. Students are invited to document their day through shared cameras.</div>
+            <span class="badge paid" style="margin-top:8px;display:inline-block;">Days 5–7</span>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// Production
+function renderProduction() {
+  const confirmed = productionCrew.filter(p => p.status === "confirmed");
+  const hopeful   = productionCrew.filter(p => p.status === "hopeful");
+
+  // Production lodging breakdown — split from confirmed costs
+  const prodLodging = [
+    { property: "Sarova Panafric",   rooms: 5, rate: null, nights: 3, total: 2520,  note: "3 Double Panafric $180/nt (Owen+Akil, Geo+Kuya, Pobee) + 2 Single $150/nt (Mel, Jordan)" },
+    { property: "Merica Hotel",      rooms: 5, rate: null, nights: 4, total: 2284,  note: "3 Superior Twin $125/nt (Owen+Akil, Geo+Kuya, Pobee) + 2 Superior Single $98/nt (Mel, Jordan)" },
+    { property: "AA Lodge Mara",     rooms: 4, rate: null, nights: 2, total: 3650,  note: "3 Double $800 (Owen+Akil, Geo+Kuya, Pobee) + 1 Family Room $1,250 (Mel+Jordan)" },
+  ];
+  const prodLodgingTotal = prodLodging.reduce((s, l) => s + l.total, 0); // 8454
+
+  const prodFlightConfirmed = [
+    { name: "Pobee",              role: "Photographer",         budget: 1200, status: "confirmed",   note: "Full coverage" },
+    { name: "Kuya",               role: "Videographer",         budget: 1200, status: "confirmed",   note: "Full coverage" },
+    { name: "Owen",               role: "Trip Lead",            budget: 800,  status: "own-terms",   note: "Partial contribution · own terms" },
+    { name: "Geo (Brandon)",      role: "Content / Blk Geo",    budget: 800,  status: "own-terms",   note: "Partial contribution · own terms" },
+    { name: "TBD Videographer",   role: "Videographer",         budget: 1200, status: "needed",      note: "1 slot open · priority hire" },
+    { name: "Akil",               role: "Content (guest)",      budget: 0,    status: "own",         note: "Books own flight — covered by trip price" },
+    { name: "Mel (Melanie O.)",   role: "Travel Coordinator",   budget: 0,    status: "in-country",  note: "Already in Kenya" },
+    { name: "Jordan",             role: "TBD",                  budget: 0,    status: "in-country",  note: "Already in Kenya" },
+  ];
+  const flightsTotal = prodFlightConfirmed.reduce((s, f) => s + f.budget, 0); // 5200
+  const totalProdBudget = prodLodgingTotal + flightsTotal; // 17506
+
+  const prodRoomBreakdown = [
+    { property: "Panafric (3 nts)",  rooms: [
+        { occupants: "Owen + Akil Wade",          type: "Double Panafric (shared)",  cost: 540 },
+        { occupants: "Geo + Kuya",           type: "Double Panafric (shared)",  cost: 540 },
+        { occupants: "Pobee (+ Editor TBD)", type: "Double Panafric",           cost: 540 },
+        { occupants: "Mel",                  type: "Single Panafric",           cost: 450 },
+        { occupants: "Jordan",               type: "Single Panafric",           cost: 450 },
+    ]},
+    { property: "Merica (4 nts)", rooms: [
+        { occupants: "Owen + Akil Wade",          type: "Superior Twin (shared)",    cost: 500 },
+        { occupants: "Geo + Kuya",           type: "Superior Twin (shared)",    cost: 500 },
+        { occupants: "Pobee (+ Editor TBD)", type: "Superior Twin",             cost: 500 },
+        { occupants: "Mel",                  type: "Superior Single",           cost: 392 },
+        { occupants: "Jordan",               type: "Superior Single",           cost: 392 },
+    ]},
+    { property: "AA Lodge (2 nts)", rooms: [
+        { occupants: "Owen + Akil Wade",          type: "Double (shared)",           cost: 800 },
+        { occupants: "Geo + Kuya",           type: "Double (shared)",           cost: 800 },
+        { occupants: "Pobee (+ Editor TBD)", type: "Double",                    cost: 800 },
+        { occupants: "Mel + Jordan",         type: "Family Room (w/ Ascend students)", cost: 1250 },
+    ]},
+  ];
+
+  const statusColor = s => ({ confirmed: "green", "own-terms": "cyan", "in-country": "violet", needed: "amber", own: "full" }[s] || "neutral");
+  const statusLabel = s => ({ confirmed: "confirmed", "own-terms": "own terms", "in-country": "in-country", needed: "needed", own: "self" }[s] || s);
+
+  document.getElementById("production-content").innerHTML = `
+    <div class="grid-4">
+      <div class="stat-card green">
+        <div class="stat-label">Confirmed crew</div>
+        <div class="stat-value green">${confirmed.length}</div>
+        <div class="stat-sub">${confirmed.map(p => p.name.split(" ")[0]).join(" · ")}</div>
+      </div>
+      <div class="stat-card amber">
+        <div class="stat-label">Hopeful / TBD</div>
+        <div class="stat-value amber">${hopeful.length}</div>
+        <div class="stat-sub">${hopeful.map(p => p.name.split(" ")[0]).join(" · ")}</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-label">Production lodging</div>
+        <div class="stat-value red">${fmt(prodLodgingTotal)}</div>
+        <div class="stat-sub">Confirmed rooms across 3 properties</div>
+      </div>
+      <div class="stat-card violet">
+        <div class="stat-label">Total production budget</div>
+        <div class="stat-value violet">${fmt(totalProdBudget)}</div>
+        <div class="stat-sub">Lodging ${fmt(prodLodgingTotal)} + flights ${fmt(flightsTotal)}</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head" style="color:var(--green);">Confirmed crew</div>
+        <div class="card-body space-y-2">
+          ${confirmed.map(p => `
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:10px 12px;background:var(--bg-elevated);border-radius:6px;">
+              <div>
+                <div style="font-weight:500;">${p.name}</div>
+                <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${p.role} · rooms with ${p.roomPartner || '—'}</div>
+                ${p.note ? `<div style="font-size:11px;color:var(--cyan);margin-top:2px;">${p.note}</div>` : ""}
+              </div>
+              <span class="badge paid">confirmed</span>
+            </div>`).join("")}
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head" style="color:var(--amber);">Hopeful / still needed</div>
+        <div class="card-body space-y-2">
+          ${hopeful.map(p => `
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:10px 12px;background:var(--bg-elevated);border-radius:6px;">
+              <div>
+                <div style="font-weight:500;">${p.name}</div>
+                <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${p.role}</div>
+                ${p.note ? `<div style="font-size:11px;color:var(--amber);margin-top:2px;">${p.note}</div>` : ""}
+              </div>
+              <span class="badge amber">hopeful</span>
+            </div>`).join("")}
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" style="color:var(--red);">Production lodging — confirmed rooms breakdown</div>
+      <div class="card-body" style="padding:0;overflow-x:auto;">
+        <table>
+          <thead><tr><th>Property</th><th>Occupants</th><th>Room type</th><th style="text-align:right;">Cost</th></tr></thead>
+          <tbody>
+            ${prodRoomBreakdown.map(prop => `
+              <tr style="background:rgba(34,211,238,.05);"><td colspan="4" style="color:var(--cyan);font-size:10px;text-transform:uppercase;letter-spacing:.15em;font-weight:600;">${prop.property}</td></tr>
+              ${prop.rooms.map(r => `<tr>
+                <td style="color:var(--text-muted);font-size:11px;"></td>
+                <td style="font-weight:500;">${r.occupants}</td>
+                <td style="font-size:11px;color:var(--text-muted);">${r.type}</td>
+                <td class="mono" style="text-align:right;">${fmt(r.cost)}</td>
+              </tr>`).join("")}
+              <tr style="background:rgba(31,41,55,.5);">
+                <td colspan="3" style="font-size:11px;color:var(--text-secondary);font-style:italic;">Subtotal — ${prop.property}</td>
+                <td class="mono" style="text-align:right;font-weight:600;color:var(--amber);">${fmt(prop.rooms.reduce((s,r)=>s+r.cost,0))}</td>
+              </tr>`).join("")}
+            <tr style="background:rgba(239,68,68,.07);border-top:2px solid rgba(239,68,68,.3);">
+              <td colspan="3" style="font-weight:600;">Total production lodging</td>
+              <td class="mono" style="text-align:right;font-size:15px;font-weight:600;color:var(--red);">${fmt(prodLodgingTotal)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" style="color:var(--violet);">Production flights budget</div>
+      <div class="card-body" style="padding:0;overflow-x:auto;">
+        <table>
+          <thead><tr><th>Name</th><th>Role</th><th>Status</th><th style="text-align:right;">Budget</th><th>Note</th></tr></thead>
+          <tbody>
+            ${prodFlightConfirmed.map(f => `<tr>
+              <td style="font-weight:500;">${f.name}</td>
+              <td style="font-size:12px;color:var(--text-secondary);">${f.role}</td>
+              <td><span class="badge ${statusColor(f.status)}">${statusLabel(f.status)}</span></td>
+              <td class="mono" style="text-align:right;${f.budget === 0 ? 'color:var(--text-muted);' : ''}">${f.budget === 0 ? '—' : fmt(f.budget)}</td>
+              <td style="font-size:11px;color:var(--text-muted);">${f.note}</td>
+            </tr>`).join("")}
+            <tr style="background:rgba(139,92,246,.07);border-top:2px solid rgba(139,92,246,.25);">
+              <td colspan="3" style="font-weight:600;">Total flight budget</td>
+              <td class="mono" style="text-align:right;font-size:15px;font-weight:600;color:var(--violet);">${fmt(flightsTotal)}</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="padding:14px 16px;background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.2);border-radius:8px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--violet);margin-bottom:4px;">Total production budget</div>
+        <div style="font-size:11px;color:var(--text-secondary);">Lodging (confirmed rooms) + all flight budgets</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:28px;font-weight:700;color:var(--violet);">${fmt(totalProdBudget)}</div>
+        <div style="font-size:11px;color:var(--text-muted);">${fmt(prodLodgingTotal)} lodging + ${fmt(flightsTotal)} flights</div>
+      </div>
+    </div>`;
+}
+
+// Surveys
+function renderSurveys() {
+  const roleColors = { guest: "cyan", production: "violet", "trip-lead": "green" };
+  const roleLabels = { guest: "Guest", production: "Production", "trip-lead": "Trip Lead" };
+
+  const dietFlags  = guestSurveys.filter(s => s.diet);
+  const medFlags   = guestSurveys.filter(s => s.medical);
+
+  const summaryHTML = `
+    <div class="grid-4">
+      <div class="stat-card cyan">
+        <div class="stat-label">Surveys received</div>
+        <div class="stat-value cyan">${guestSurveys.length}</div>
+        <div class="stat-sub">of ${guests.length} confirmed guests + trip lead</div>
+      </div>
+      <div class="stat-card amber">
+        <div class="stat-label">Dietary flags</div>
+        <div class="stat-value amber">${dietFlags.length}</div>
+        <div class="stat-sub">${dietFlags.map(s => s.name.split(" ")[0]).join(", ")}</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-label">Medical flags</div>
+        <div class="stat-value red">${medFlags.length}</div>
+        <div class="stat-sub">${medFlags.map(s => s.name.split(" ")[0]).join(", ")}</div>
+      </div>
+      <div class="stat-card violet">
+        <div class="stat-label">First-time Africa</div>
+        <div class="stat-value violet">${guestSurveys.filter(s => !s.africaBefore).length}</div>
+        <div class="stat-sub">of ${guestSurveys.length} surveyed</div>
+      </div>
+    </div>`;
+
+  const dietCardHTML = dietFlags.length ? `
+    <div class="card">
+      <div class="card-head" style="color:var(--amber);">Dietary requirements — trip planning</div>
+      <div class="card-body">
+        <div class="space-y-3">
+          ${dietFlags.map(s => `
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:10px 12px;background:var(--bg-elevated);border-radius:6px;gap:12px;">
+              <div>
+                <div style="font-weight:500;">${s.name} <span class="badge ${roleColors[s.role] || 'cyan'}" style="font-size:10px;margin-left:4px;">${roleLabels[s.role] || s.role}</span></div>
+                <div style="font-size:12px;color:var(--amber);margin-top:2px;">${s.diet}</div>
+              </div>
+            </div>`).join("")}
+          ${medFlags.map(s => `
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:10px 12px;background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.15);border-radius:6px;gap:12px;">
+              <div>
+                <div style="font-weight:500;">${s.name} <span class="badge red" style="font-size:10px;margin-left:4px;">Medical</span></div>
+                <div style="font-size:12px;color:var(--red);margin-top:2px;">${s.medical}</div>
+              </div>
+            </div>`).join("")}
+        </div>
+      </div>
+    </div>` : "";
+
+  const cardsHTML = guestSurveys.map(s => `
+    <div style="padding:14px;background:var(--bg-elevated);border-radius:8px;border:1px solid rgba(255,255,255,.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+        <div>
+          <div style="font-weight:600;font-size:14px;">${s.name}</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${s.profession} · ${s.dept} · submitted ${s.submitted}</div>
+        </div>
+        <span class="badge ${roleColors[s.role] || 'cyan'}">${roleLabels[s.role] || s.role}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;">
+        <div style="padding:8px 10px;background:var(--bg);border-radius:6px;">
+          <div style="color:var(--text-secondary);font-size:10px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px;">Motivation</div>
+          <div>${s.motivation}</div>
+        </div>
+        <div style="padding:8px 10px;background:var(--bg);border-radius:6px;">
+          <div style="color:var(--text-secondary);font-size:10px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px;">Africa Before</div>
+          <div style="color:${s.africaBefore ? 'var(--green)' : 'var(--text-secondary)'};">${s.africaBefore ? 'Yes' : 'First time'}</div>
+        </div>
+        ${s.diet ? `<div style="padding:8px 10px;background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.2);border-radius:6px;">
+          <div style="color:var(--amber);font-size:10px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px;">Dietary</div>
+          <div>${s.diet}</div>
+        </div>` : ""}
+        ${s.medical ? `<div style="padding:8px 10px;background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2);border-radius:6px;">
+          <div style="color:var(--red);font-size:10px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px;">Medical</div>
+          <div>${s.medical}</div>
+        </div>` : ""}
+        <div style="padding:8px 10px;background:var(--bg);border-radius:6px;grid-column:${(!s.diet && !s.medical) ? 'span 2' : '1'};">
+          <div style="color:var(--text-secondary);font-size:10px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px;">Reflection</div>
+          <div style="font-style:italic;color:var(--text-secondary);">"${s.reflection}"</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;padding:8px 10px;background:var(--bg);border-radius:6px;font-size:11px;">
+        <span style="color:var(--text-secondary);">Emergency contact: </span>
+        <span style="font-weight:500;">${s.ec.name}</span>
+        <span style="color:var(--text-muted);"> (${s.ec.rel}) · ${s.ec.phone}</span>
+      </div>
+    </div>`).join("");
+
+  const missingGuests = guests
+    .filter(g => !guestSurveys.some(s => g.name.toLowerCase().includes(s.name.split(" ")[0].toLowerCase()) || s.name.toLowerCase().includes(g.name.split(" ")[0].toLowerCase())))
+    .map(g => g.name);
+
+  document.getElementById("surveys-content").innerHTML = `
+    ${summaryHTML}
+    ${dietCardHTML}
+    <div class="card">
+      <div class="card-head">Guest profiles — from pre-trip survey</div>
+      <div class="card-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">${cardsHTML}</div>
+      </div>
+    </div>
+    ${missingGuests.length ? `
+    <div class="card">
+      <div class="card-head" style="color:var(--amber);">Surveys not yet received</div>
+      <div class="card-body">
+        <div style="font-size:12px;color:var(--text-secondary);">The following confirmed guests have not submitted the pre-trip survey. Send a follow-up.</div>
+        <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+          ${missingGuests.map(n => `<span style="padding:4px 10px;background:var(--bg-elevated);border-radius:4px;font-size:12px;">${n}</span>`).join("")}
+        </div>
+      </div>
+    </div>` : ""}`;
+}
+
+// ─── PANEL TITLES ────────────────────────────────────────────────────
+const panelMeta = {
+  overview:  { title: "Mission control",   sub: "Real-time logistics + finance for Kenya 2026" },
+  alerts:    { title: "Alerts",            sub: "Pre-departure action items — Aug 1, 2026 departure" },
+  guests:    { title: "Guests",            sub: "Roster, payment tracking, and document readiness" },
+  budget:    { title: "Budget",            sub: "Cost lines, profit, and pending invoices" },
+  documents: { title: "Documents",         sub: "Passports, visas, vaccinations, and insurance" },
+  itinerary: { title: "Itinerary",         sub: "Day-by-day plan for the 9-day journey" },
+  lodging:      { title: "Lodging",           sub: "Invoice breakdown — paid vs owed per property" },
+  transport:    { title: "Transport",         sub: "Ground transport schedule and drivers" },
+  contacts:     { title: "Contacts",          sub: "Ground operators, hotels, and emergency lines" },
+  map:          { title: "Map",               sub: "Route overview: Nairobi → Nakuru → Maasai Mara" },
+  flights:      { title: "Flight Tracker",      sub: "Guest flights to JKIA — collect itineraries by July 15" },
+  attribution:  { title: "Sales & Attribution", sub: "Revenue by team member — Owen · Kuya · Blk Geo" },
+  predeparture: { title: "Pre-Departure",       sub: "WhatsApp group, orientation, and production crew" },
+  advisories:   { title: "Travel Advisories",   sub: "US State Dept levels for Kenya + surrounding region" },
+  profit:       { title: "Profit & P&L",         sub: "Revenue, costs, production flights, ghost guest upside" },
+  inclusions:   { title: "Trip Inclusions",       sub: "What's in, what's out, partnerships, and payment terms — from the itinerary doc" },
+  production:   { title: "Production Team",         sub: "Crew roster, lodging costs, flight budgets, and total production spend" },
+  surveys:      { title: "Guest Surveys",           sub: "Pre-trip survey responses — dietary needs, medical flags, emergency contacts" },
+};
+
+// ─── NAVIGATION ──────────────────────────────────────────────────────
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const id = btn.dataset.panel;
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("panel-" + id).classList.add("active");
+    const meta = panelMeta[id] || {};
+    document.getElementById("h-title").textContent = meta.title || id;
+    document.getElementById("h-sub").textContent = meta.sub || "";
+  });
+});
+
+// ─── INIT ────────────────────────────────────────────────────────────
+renderChaseList();
+renderPipeline();
+function toggleContentBudget(cb) {
+  const lbl    = document.getElementById('cb-lbl');
+  const amt    = document.getElementById('cb-amount');
+  const card   = document.getElementById('content-budget-card');
+  const badges = document.querySelectorAll('.cb-badge');
+  if (cb.checked) {
+    lbl.textContent = 'Paid';   lbl.style.color = 'var(--green)';
+    amt.textContent = '$2,500 paid'; amt.style.color = 'var(--green)';
+    card.style.borderColor = 'rgba(16,185,129,.35)';
+    badges.forEach(b => { b.textContent = 'Paid'; b.className = 'badge paid cb-badge'; });
+  } else {
+    lbl.textContent = 'Outstanding'; lbl.style.color = 'var(--amber)';
+    amt.textContent = '$2,500 outstanding'; amt.style.color = 'var(--amber)';
+    card.style.borderColor = '';
+    badges.forEach(b => { b.textContent = 'Pending'; b.className = 'badge no cb-badge'; });
+  }
+}
+renderAlerts();
+renderGuests();
+renderDocuments();
+renderItinerary();
+renderLodging();
+renderRoomAssignments();
+renderTransport();
+renderContacts();
+renderExperiences();
+renderBudgetCosts();
+renderFlights();
+renderAttribution();
+renderProductionCrew();
+renderPreDeparture();
+renderAdvisories();
+renderProfit();
+renderInclusions();
+renderProduction();
+renderSurveys();
+initCharts();
+</script>
+</body>
+</html>
